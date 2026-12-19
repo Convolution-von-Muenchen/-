@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>曼哈顿的四个运营区</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f5;color:#143348;font:15px/1.6 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1160px;margin:26px auto;padding:0 20px}header,nav,.row,.legend,.dates{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{align-items:flex-end;flex-wrap:wrap}small,footer{color:#4b6576;font-size:13px}h1,h2,p{margin:0}h1{font-size:30px;letter-spacing:.02em}h2{font-size:17px}
+.eyebrow{color:#00695f;font-weight:700;letter-spacing:.14em}button{padding:8px 14px;background:none;border:1px solid #b4c6ce;border-radius:7px;cursor:pointer;color:inherit;font:inherit}
+button[aria-pressed=true]{color:white;background:#115864;border-color:#115864}button:hover{box-shadow:0 1px 4px #56798666}
+nav{justify-content:flex-start}section{display:grid;grid-template-columns:38% 1fr;background:white;border-radius:16px;margin:18px 0;overflow:hidden;border:1px solid #dae5e8}
+aside{background:#e5eff3;padding:20px;position:relative;display:flex;flex-direction:column;justify-content:space-between}
+article{padding:23px 28px}svg{width:100%;height:455px;display:block}path{stroke:white;stroke-width:.85;vector-effect:non-scaling-stroke;cursor:pointer}
+path:hover{stroke:#132f41;stroke-width:2px}#detail{min-height:42px;font-size:14px}#date{font-size:18px;font-weight:700}
+input{width:100%;accent-color:#00776b}.dates{margin:4px 0 9px}.period{margin:16px 0;justify-content:space-between}.period button{padding:5px 10px;font-size:14px}
+.metrics{border-top:1px solid #dfe8eb;border-bottom:1px solid #dfe8eb;padding:15px 0;margin:12px 0}
+.metric{flex:1}.metric strong{display:block;font-size:24px}#bars{margin:16px 0 6px}.strip{display:grid;grid-template-columns:32px 1fr 62px 88px;align-items:center;height:38px}
+.strip b{text-align:right;font-size:14px}.strip small{text-align:right}.track{height:27px;display:flex;align-items:center;position:relative}
+.track:before{position:absolute;content:"";left:40%;width:20%;top:-5px;bottom:-5px;background:#dcefe4}
+.bar{position:relative;height:13px;border-radius:2px;transition:width .22s}.caption{font-size:13px;color:#50705c}#note{padding:12px 0;color:#863611;min-height:50px;font-size:14px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}td,th{padding:5px 8px;border-bottom:1px solid #e4ecee}th{font-weight:500;color:#486276}td:first-child,th:first-child{text-align:left}tr.current{color:#00695f;background:#eef8f3;font-weight:700}
+footer{line-height:1.9}a{color:#00695f}#modelhint{font-size:13px;color:#486276;margin-top:4px}
+@media(max-width:810px){section{grid-template-columns:1fr}svg{height:305px}article,aside{padding:14px}body{font-size:14px}main{padding:0 10px}h1{font-size:23px}.row{flex-wrap:wrap}.period{gap:5px}button{padding:7px 9px}.metric strong{font-size:19px}th,td{padding:5px 3px;font-size:12px}nav{gap:6px}.metric{min-width:85px}}
+</style>
+<main><header><div><div class="eyebrow">纽约黄色出租车　/　留出样本回放</div><h1>曼哈顿的四个运营区</h1></div>
+<nav id="plans"><button>跨区优先</button><button>全天均衡</button><button>分时均衡</button></nav></header>
+<section><aside><div class="row"><h2 id="mapTitle"></h2><small>64 个原始区　↑ 北</small></div><svg id="map" role="img" aria-label="曼哈顿区域分组"></svg><div id="detail"></div></aside>
+<article><div class="dates"><button id="prev" aria-label="前一天">←</button><span id="date"></span><button id="next" aria-label="后一天">→</button></div>
+<input id="slider" aria-label="2020年1至2月日期" type="range" min="0" max="59" value="6">
+<div class="row period"><h2>各区上车份额</h2><nav id="times"><button>全天</button><button>早 7–10</button><button>晚 16–19</button></nav></div>
+<div class="row metrics"><div class="metric"><small>时段上车量</small><strong id="count"></strong></div><div class="metric"><small>最大越界（百分点）</small><strong id="gap"></strong></div><div class="metric"><small>当天跨区占比</small><strong id="cut"></strong></div></div>
+<div id="bars"></div><div class="caption">浅绿带为目标范围 20%–30%，横轴从 0 到 50%。</div>
+<div id="note"></div>
+<h2>同日、同时段的三套方案</h2><table><thead><tr><th>方案</th><th>当天跨区</th><th>最高份额</th><th>越界幅度</th></tr></thead><tbody id="compare"></tbody></table>
+<div id="modelhint"></div></article></section>
+<footer>固定 2019 年 7 月求得的边界，回放 2020 年 1 月至 2 月。切换时段只改变上车量与份额，跨区比例始终按全天核心区内、起终点不同的行程计算。<br>选中或悬停地图中的小区可查看原名。颜色表示组别，三套方案的组号按位置对齐。<a href="https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page">NYC TLC 公开数据与区界</a>　·　北太天元分区计算</footer></main>
+<script>
+const dataset=__PAYLOAD__;
+const get=id=>document.getElementById(id);
+const colors=['#117B70','#D68A18','#4168AA','#915793'];
+const titles=['跨区优先','全天均衡','分时均衡'];
+const percent=value=>(value*100).toFixed(2)+'%';
+const slider=get('slider');
+let choice=1,windowKey=1;
+const map=get('map');
+map.setAttribute('viewBox','0 0 '+dataset.width+' 552');
+const shapes=dataset.paths.map(part=>{
+ const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+ path.setAttribute('d',part.path);map.append(path);
+ const describe=()=>{get('detail').textContent='第 '+(part.groups[choice]+1)+' 组  ·  TLC '+part.zone+'  ·  '+part.name};
+ path.onpointerenter=describe;path.onclick=describe;return path;
+});
+function summarize(model,day){
+ const count=model.windows[day][windowKey],total=count.reduce((sum,num)=>sum+num,0);
+ const shares=count.map(num=>num/total),gap=Math.max(0,...shares.map(value=>Math.abs(value-.25)-.05));
+ return {count,total,shares,gap,cut:model.cut[day]};
+}
+function update(){
+ const day=Number(slider.value);
+ const stamp=new Date(Date.UTC(2020,0,day+1));
+ get('date').textContent='2020 年 '+(stamp.getUTCMonth()+1)+' 月 '+stamp.getUTCDate()+' 日　星期'+'日一二三四五六'[stamp.getUTCDay()];
+ get('prev').disabled=day===0;get('next').disabled=day===59;
+ for(const [id,current] of [['plans',choice],['times',windowKey]]) Array.from(get(id).children).forEach((button,index)=>button.setAttribute('aria-pressed',index===current));
+ get('mapTitle').textContent=titles[choice];get('detail').textContent='选择地图区域查看所属组';
+ shapes.forEach((path,index)=>path.setAttribute('fill',colors[dataset.paths[index].groups[choice]]));
+ const rows=dataset.modes.map(model=>summarize(model,day)),active=rows[choice];
+ get('count').textContent=active.total.toLocaleString('en-US');get('gap').textContent=(active.gap*100).toFixed(2);get('cut').textContent=percent(active.cut);
+ get('bars').innerHTML=active.shares.map((share,index)=>'<div class="strip"><span>'+(index+1)+' 组</span><div class="track"><div class="bar" style="width:'+share*200+'%;background:'+colors[index]+'"></div></div><b>'+percent(share)+'</b><small>'+active.count[index].toLocaleString('en-US')+' 单</small></div>').join('');
+ const outside=active.shares.map((value,index)=>value>.3||value<.2?'第 '+(index+1)+' 组'+(value>.3?'高于上限':'低于下限'):'').filter(Boolean);
+ get('note').textContent=outside.length?outside.join('，')+'。':'四组都在目标范围内。';
+ get('compare').innerHTML=rows.map((row,index)=>'<tr class="'+(index===choice?'current':'')+'"><td>'+titles[index]+'</td><td>'+percent(row.cut)+'</td><td>'+percent(Math.max(...row.shares))+'</td><td>'+(100*row.gap).toFixed(2)+' 点</td></tr>').join('');
+ get('modelhint').textContent=['固定连通与规模约束，优先减少跨区行程。','同时考虑全天上车份额、跨区行程与地理邻接。','在全天均衡基础上加入早、晚高峰的负载。'][choice];
+}
+Array.from(get('plans').children).forEach((button,index)=>button.onclick=()=>{choice=index;update()});
+Array.from(get('times').children).forEach((button,index)=>button.onclick=()=>{windowKey=index;update()});
+get('prev').onclick=()=>{slider.stepDown();update()};get('next').onclick=()=>{slider.stepUp();update()};slider.oninput=update;update();
+</script></html>

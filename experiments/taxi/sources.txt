@@ -1,0 +1,13 @@
+NYC TLC official July 2019 Yellow Taxi file
+https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2019-07.parquet
+SHA256 f4136f0df68a90415ca42c48956db12d82b957f0a941145c2bf7346053a564e4
+
+Archived CSV cross-check
+https://github.com/DataTalksClub/nyc-tlc-data/releases/download/yellow/yellow_tripdata_2019-07.csv.gz
+SHA256 304cb394e98d6ba51a9c94d814e56643d021099f1de089df628d7629dcc3efb3
+For trips picked up in July, all counts grouped by (day, pickup zone, dropoff zone) matched, before filtering. source_totals.csv contains these two versions' separate daily counts. NYC Open Data may publish a different revision.
+
+Manhattan hourly OD subset
+https://raw.githubusercontent.com/xinychen/mob4cast/4487e00c45117a94284a5fa04e00ca52cb947b3c/NYC-taxi-2019Jul2Dec/yellow_tripdata_7.npz
+SHA256 feb586a789c8d0f7527be484c9778f56e625b33e9edb16c8e318451caba4612e
+https://transdim.github.io/dataset/NYC-taxi/
