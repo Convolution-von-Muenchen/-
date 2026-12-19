@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite this research software, the exact commit used, and the original data providers."
+type: software
+title: "Manhattan Graph Partitioning: Connected Taxi Districts under Time-Varying Workloads"
+authors:
+  - name: Manhattan Graph Partitioning contributors
+repository-code: "https://github.com/Convolution-von-Muenchen/-"
+abstract: >-
+  Reproducible experiments on contiguous partitioning of Manhattan taxi zones,
+  including spectral initialization, local search, workload constraints,
+  temporal replay and exact small graph comparisons.
+keywords:
+  - graph partitioning
+  - spectral methods
+  - numerical optimization
+  - transportation
+  - reproducibility
