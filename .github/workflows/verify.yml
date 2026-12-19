@@ -1,0 +1,51 @@
+name: Verify research
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt ruff==0.17.8
+      - name: Check code style
+        run: |
+          ruff check manhattan tests
+          ruff format --check manhattan tests
+      - name: Test data conventions and offline demo
+        run: python -m unittest discover -s tests -v
+      - name: Recalculate all tables from solver outputs
+        run: python -m manhattan verify
+      - name: Audit both original baselines
+        working-directory: experiments/taxi
+        run: |
+          python audit.py city
+          python audit.py manhattan
+      - name: Audit the first connected study
+        working-directory: experiments/study
+        run: python verify.py
