@@ -1,0 +1,65 @@
+﻿zone,name,cut,daily,peak
+4,Alphabet City,2,1,1
+12,Battery Park,1,1,1
+13,Battery Park City,1,1,1
+24,Bloomingdale,4,4,4
+41,Central Harlem,4,4,4
+42,Central Harlem North,4,4,4
+43,Central Park,4,4,4
+45,Chinatown,1,1,1
+48,Clinton East,2,3,2
+50,Clinton West,2,3,3
+68,East Chelsea,2,3,3
+74,East Harlem North,4,4,4
+75,East Harlem South,4,4,4
+79,East Village,2,1,1
+87,Financial District North,1,1,1
+88,Financial District South,1,1,1
+90,Flatiron,2,1,1
+100,Garment District,2,3,3
+107,Gramercy,2,2,1
+113,Greenwich Village North,1,1,1
+114,Greenwich Village South,1,1,1
+116,Hamilton Heights,4,4,4
+120,Highbridge Park,4,4,4
+125,Hudson Sq,1,1,1
+127,Inwood,4,4,4
+128,Inwood Hill Park,4,4,4
+137,Kips Bay,2,2,1
+140,Lenox Hill East,4,4,2
+141,Lenox Hill West,4,4,2
+142,Lincoln Square East,4,3,4
+143,Lincoln Square West,4,3,4
+144,Little Italy/NoLiTa,1,1,1
+148,Lower East Side,1,1,1
+151,Manhattan Valley,4,4,4
+152,Manhattanville,4,4,4
+158,Meatpacking/West Village West,1,1,1
+161,Midtown Center,3,2,3
+162,Midtown East,3,2,2
+163,Midtown North,3,3,2
+164,Midtown South,2,2,3
+166,Morningside Heights,4,4,4
+170,Murray Hill,2,2,3
+186,Penn Station/Madison Sq West,2,2,3
+194,Randalls Island,4,4,4
+209,Seaport,1,1,1
+211,SoHo,1,1,1
+224,Stuy Town/Peter Cooper Village,2,2,1
+229,Sutton Place/Turtle Bay North,4,2,2
+230,Times Sq/Theatre District,3,3,3
+231,TriBeCa/Civic Center,1,1,1
+232,Two Bridges/Seward Park,2,1,1
+233,UN/Turtle Bay South,3,2,2
+234,Union Sq,2,1,1
+236,Upper East Side North,4,4,4
+237,Upper East Side South,4,4,2
+238,Upper West Side North,4,4,4
+239,Upper West Side South,4,4,4
+243,Washington Heights North,4,4,4
+244,Washington Heights South,4,4,4
+246,West Chelsea/Hudson Yards,2,3,3
+249,West Village,1,1,1
+261,World Trade Center,1,1,1
+262,Yorkville East,4,4,4
+263,Yorkville West,4,4,4

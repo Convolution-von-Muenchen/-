@@ -1,0 +1,8 @@
+{
+  "epsilon_cap": 0.01,
+  "archive_row": 31,
+  "validation_excess_above_1pp": 0,
+  "dual_row": 17,
+  "dual_changes": 4,
+  "dual_validation_J": 0.6904818256377199
+}
