@@ -35,12 +35,14 @@ jobs:
         run: python -m pip install -r requirements.txt ruff==0.17.8
       - name: Check code style
         run: |
-          ruff check manhattan tests
-          ruff format --check manhattan tests
+          ruff check manhattan extensions tests
+          ruff format --check manhattan extensions tests
       - name: Test data conventions and offline demo
         run: python -m unittest discover -s tests -v
       - name: Recalculate all tables from solver outputs
         run: python -m manhattan verify
+      - name: Replay 2024–26 taxi maps and check bike and school summaries
+        run: python -m extensions.verify
       - name: Audit both original baselines
         working-directory: experiments/taxi
         run: |

@@ -6,6 +6,12 @@ How would four equally sized teams divide the city if they wanted contiguous ter
 
 The graph contains 64 taxi zones and 138 shared borders. The Baltamatica solver combines spectral and geographic orderings, constrained cuts, single and paired local moves, and multiple starting points. Python checks feasibility and numerical results independently. The search produced 22,283 distinct maps and 44 non-dominated objective points. Of 36 small-graph comparisons, 29 reached the enumerated optimum. The mean relative gap of 0.92% applies to those benchmarks only.
 
+## Follow-up experiments
+
+The [research supplement in Chinese](../extensions/README.md) adds 109,227,109 eligible yellow taxi trips from January 2024 through October 2026. With 2025 training data, no single feasible move improved the best archived map. Exchanging two zones did. After three iterations, the new fixed map beat the archived fixed map in each of ten 2026 replay months on the composite score. Mean excess during the evening peak increased even though the number of violations fell. Try the [offline exchange demo](../extensions/exchange.html) or run `python -m extensions.verify` after installation.
+
+Two other studies compare inventory restoration policies on JC Citi Bike trips and test when a truncated heat kernel preserves the top 100 predicted contacts in a school network. See [reproduction instructions](../extensions/REPRODUCE.md) for the limits of offline verification.
+
 ## Replay the result
 
 Download `demo/index.html` and open it locally. The default example is the evening peak of February 11, 2020. In the original time-window plan, team 3 accounted for 29.27% of pickups and 32.35% of occupied seconds. Only the second measure exceeds the target band of 20% to 30%.

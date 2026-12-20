@@ -11,7 +11,17 @@
 
 > **亲手试一次**　下载 [demo/index.html](demo/index.html) 后用浏览器打开，不用启动服务器。默认日期为 2020 年 2 月 11 日。保留旧分时图与晚高峰，点击「载客时长」。第 3 组的份额从 29.27% 变为 32.35%，超过 30% 的上限。再选择「双图」，在相邻的星期五和星期六之间切换。
 
-## 研究发现
+## 新实验　单区搜索为什么会卡住
+
+我们用 2024 年 1 月至 2026 年 10 月的 **109,227,109 条有效行程**重新检验分区算法。2025 年训练时，从旧库最佳图出发，32 种可行的单区移动全部无法降分。把 Midtown Center 与 Upper East Side North 对调后，局面改变了。
+
+三步搜索共改动 5 区。2026 年 1—10 月回放中，新固定图每月综合得分都比旧库固定图低，平均时长越界从 **1.38 降至 0.83 个百分点**。早高峰改善最明显，晚高峰平均越界幅度却增加了。
+
+[阅读扩展研究](extensions/README.md) · [下载离线两区对调实验](https://github.com/Convolution-von-Muenchen/-/raw/refs/heads/main/extensions/exchange.html) · [重建与复核](extensions/REPRODUCE.md)
+
+扩展研究还用共享单车检验了减少跨组骑行能否减少车辆调拨，并用校园接触网络检验了矩阵指数的截断误差。原报告及页首交互地图保留原始研究时期和口径。
+
+## 原研究发现
 
 我们使用 [NYC TLC 黄色出租车记录](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page)中的 **50,085,053 条有效行程**，覆盖 275 天、64 个原始区和 138 对地理邻区。所有方案在同一批有效订单上比较。下表是 2020 年 1—2 月共 60 天的历史回放。
 
@@ -65,6 +75,7 @@ partition_manhattan('all');
 | [solver/](solver/) · [manhattan/](manhattan/) | 北太天元数值求解，Python 数据处理、独立核验及图表 |
 | [data/](data/) · [results/](results/) | 聚合输入、求解快照、14 张结果表和选图记录 |
 | [reports/](reports/) · [demo/](demo/) | 六页正文、两页附录、排版源文件和单文件地图 |
+| [extensions/](extensions/) | 2024—2026 年出租车与单车回放、校园预测、两区交换演示及复现程序 |
 | [experiments/](experiments/) | 组员原始六种搜索算法、全市地理实验、第一版连通分区及社交网络研究 |
 | [tests/](tests/) · [贡献指南](CONTRIBUTING.md) | 自动测试、复核流程和贡献要求 |
 

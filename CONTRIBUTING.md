@@ -8,13 +8,16 @@
 
 ```sh
 python -m pip install ruff==0.17.8
-ruff check manhattan tests
-ruff format --check manhattan tests
+ruff check manhattan extensions tests
+ruff format --check manhattan extensions tests
 python -m unittest discover -s tests -v
 python -m manhattan verify
+python -m extensions.verify
 ```
 
 若调整求解程序，依照[复现指南](docs/reproduce.md)在北太天元复算对应任务。请在合并请求里记录训练及验证时间窗、候选预算、约束、所用基线、变化前后数值和运行时间。改变目标函数时，也要同步修改独立验证与小图对照。
+
+扩展研究的[复现说明](extensions/REPRODUCE.md)区分离线检查与从公开源重建的范围。
 
 ## 结果变更
 
