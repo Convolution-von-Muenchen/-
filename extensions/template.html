@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两区对调实验 · 曼哈顿出租车分区</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#163548;font:16px/1.6 "Microsoft YaHei",system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:35px 20px}header{border-top:4px solid #00776b;padding:19px 0}
+.tag{letter-spacing:.12em;font-size:13px;color:#00776b;font-weight:bold}
+h1{font-size:clamp(24px,3vw,34px);letter-spacing:.02em;margin:4px 0}p{margin:4px 0}
+section{background:white;border:1px solid #dbe5e7;border-radius:14px;padding:21px}
+.board{display:grid;grid-template-columns:34fr 66fr;gap:18px}
+aside{display:flex;flex-direction:column;align-items:center}
+aside section{width:100%;height:100%;display:flex;flex-direction:column}
+svg{width:100%;height:440px;flex:auto}path{stroke:white;stroke-width:.8;stroke-linejoin:round}
+path.changed{stroke:#162d40;stroke-width:2.3}path[data-key]{cursor:pointer}path[data-key]:hover{stroke:#e13b18;stroke-width:3}
+small,footer,.note{font-size:14px;color:#476374}.legend{display:flex;gap:12px;justify-content:center;margin:8px 0}
+.legend span:before{content:"";display:inline-block;background:var(--color);width:12px;height:12px;border-radius:3px;margin-right:4px}
+strong{font-weight:700}h2{font-size:17px;margin:0 0 8px}button{font:inherit;color:inherit;background:white;border:1px solid #bdcfd4;border-radius:8px;padding:5px 12px;cursor:pointer}
+button[aria-pressed=true]{background:#155f59;border-color:#155f59;color:white}
+button:focus-visible,input:focus-visible{outline:3px solid #e2a124;outline-offset:2px}
+.toggle{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+input{accent-color:#00776b;flex:1;min-width:85px}.slider{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+output{font-weight:bold;color:#00776b;font-size:20px;min-width:38px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;margin:12px 0}
+td,th{text-align:right;padding:9px 6px;border-bottom:1px solid #e1ebeb}
+th{font-weight:normal;color:#476374;font-size:13px}td:first-child,th:first-child{text-align:left}
+td:last-child{font-weight:700}tr.on{background:#e6f5f0}tr.best td:last-child{color:#00776b;text-decoration:underline;text-underline-offset:4px}
+.conclusion{background:#f0f6f9;padding:14px 16px;border-radius:9px;font-size:15px}
+#mapname{min-height:26px;font-size:14px;text-align:center;overflow-wrap:anywhere}
+#changes{color:#00776b;font-weight:600}
+footer{margin-top:15px}details{margin-top:12px;font-size:14px}summary{cursor:pointer}
+@media(max-width:820px){.board{grid-template-columns:1fr}main{padding:15px 10px}svg{height:285px}section{padding:13px}td,th{padding:8px 3px}table{font-size:13px}.toggle button{font-size:14px}th{font-size:12px}.wide{display:none}}
+</style>
+<main>
+<header>
+<div class="tag">曼哈顿 · 64 个出租车区 · 4 支团队</div>
+<h1>两个单独会变差的调整，合起来会怎样？</h1>
+<p>先试着只移动 161 区或 236 区，再试两区对调。保留默认权重，就能复现搜索的第一步。</p>
+</header>
+<div class="board">
+<aside><section>
+<h2 id="heading"></h2>
+<div id="changes"></div>
+<svg id="map" role="img" aria-label="曼哈顿四组分区图，深色边线标出换组的区域"></svg>
+<div id="mapname">将指针移到区域上查看名称</div>
+<div class="legend" id="legend"></div>
+<small>深色轮廓标记相对起点换组的区。可直接点选图中的 161 区和 236 区。</small>
+</section></aside>
+<section>
+<h2>1　选一张可行的地图</h2>
+<div class="toggle" id="maps"></div>
+<h2>2　切换评价时段</h2>
+<div class="toggle" id="years"></div>
+<label class="slider" for="weight"><b>3　时长越界权重</b><input type="range" min="0" max="6" step=".1" value="3" id="weight"><output id="val" for="weight">3.0</output><button id="reset">重置</button></label>
+<table>
+<thead><tr><th>方案</th><th>跨区</th><th class="wide">最坏日</th><th class="wide">边界</th><th>越界</th><th>得分 ↓</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<p class="note">浅绿行对应左图。下划线标出五个方案中的最低分。</p>
+<div class="conclusion" aria-live="polite" id="explain"></div>
+<details><summary>怎样读这些数字</summary>
+<p>得分 = 0.5 ×（日均跨区占比 + 月内最坏日跨区占比 + 被切断的地理邻边比例）+ 权重 × 平均时长越界。各月等权，得分越低越好。</p>
+<p>越界单位为百分点。每天分别看全天、早高峰和晚高峰，取四组中载客时长份额超出 20%–30% 最多的幅度，再求平均。起点来自旧候选库。最终图由三步下降得到，共换五区。</p>
+</details>
+</section>
+</div>
+<footer>来源为 NYC TLC 黄色出租车行程和区界。方案只按 2025 年数据、权重 3 选择。调整滑块仅重算这五张固定地图的得分。全部数据随本文件提供，可离线查看。</footer>
+</main>
+<script>
+"use strict";
+const data=__PAYLOAD__;
+const $=id=>document.getElementById(id);
+const colors=["#117b70","#d68a18","#4168aa","#915793"];
+const names=["起点","只移 161","只移 236","两区对调","最终图"];
+let selected=0,year=0;
+function buttons(id,text,change){
+  text.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{change(i);render()};$(id).append(b)});
+}
+buttons("maps",names,i=>selected=i);
+buttons("years",["2025 年 · 训练","2026 年 1—10 月 · 回放"],i=>year=i);
+$("weight").oninput=render;
+$("reset").onclick=()=>{selected=0;year=0;$("weight").value=3;render()};
+colors.forEach((color,i)=>{const el=document.createElement("span");el.style.setProperty("--color",color);el.textContent=(i+1)+" 组";$("legend").append(el)});
+$("map").setAttribute("viewBox","0 0 "+data.widths+" 516");
+const parts=data.paths.map(([i,d])=>{
+  const path=document.createElementNS("http://www.w3.org/2000/svg","path");
+  path.setAttribute("d",d);
+  const zone=data.zones[i],key=zone===161?1:zone===236?2:0;
+  if(key){path.dataset.key=key;path.onclick=()=>{selected=(selected===4?3:selected)^key;render()}}
+  path.onpointerenter=()=>{$("mapname").textContent=zone+" · "+data.names[i]+" · 第 "+data.groups[selected][i]+" 组"};
+  path.onpointerleave=()=>{$("mapname").textContent="将指针移到区域上查看名称"};
+  $("map").append(path);return [i,path];
+});
+const pct=x=>(100*x).toFixed(2)+"%";
+function render(){
+  const weight=Number($("weight").value);
+  $("val").value=weight.toFixed(1);
+  $("heading").textContent=names[selected]+" · "+(year===0?"训练期":"回放期");
+  for(const [id,key] of [["maps",selected],["years",year]]){
+    [...$(id).children].forEach((child,i)=>child.setAttribute("aria-pressed",String(i===key)));
+  }
+  const plan=data.groups[selected];
+  const changed=data.zones.filter((n,i)=>plan[i]!==data.groups[0][i]);
+  $("changes").textContent=changed.length?"换组区号　"+changed.join("、"):"起点 · 尚未调整";
+  parts.forEach(([i,p])=>{p.setAttribute("fill",colors[plan[i]-1]);p.classList.toggle("changed",plan[i]!==data.groups[0][i])});
+  const rows=data.stats[year],scores=rows.map(([c,w,b,e])=>(c+w+b)/2+weight*e);
+  const best=Math.min(...scores);
+  $("rows").replaceChildren();
+  rows.forEach(([c,w,b,e],i)=>{
+    const line=document.createElement("tr");line.classList.toggle("on",i===selected);line.classList.toggle("best",Math.abs(scores[i]-best)<1e-10);
+    [names[i],pct(c),pct(w),pct(b),(100*e).toFixed(2)+" 点",scores[i].toFixed(4)].forEach((v,k)=>{
+      const cell=document.createElement("td");cell.textContent=v;if(k===2||k===3)cell.className="wide";line.append(cell);
+    });$("rows").append(line);
+  });
+  const delta=scores[selected]-scores[0];
+  const first=selected===0?"当前是旧库年度最佳图。":names[selected]+"相对起点"+(Math.abs(delta)<.00005?"得分基本不变":(delta<0?"降低 ":"增加 ")+Math.abs(delta).toFixed(4))+"。";
+  const stuck=scores[1]>scores[0]&&scores[2]>scores[0]&&scores[3]<scores[0];
+  $("explain").textContent=first+(stuck?"单独移动任意一个区都会升分，两区对调却能降分。只接受单区改进的算法无法走出这一步。":"当前时段和权重下，单独移动与联合调整的得分关系已经改变。试试把权重调到 3，切回训练期。");
+}
+render();
+</script>
+</html>
