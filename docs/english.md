@@ -6,7 +6,9 @@ How would four equally sized teams divide the city if they wanted contiguous ter
 
 The graph contains 64 taxi zones and 138 shared borders. The Baltamatica solver combines spectral and geographic orderings, constrained cuts, single and paired local moves, and multiple starting points. Python checks feasibility and numerical results independently. The search produced 22,283 distinct maps and 44 non-dominated objective points. Of 36 small-graph comparisons, 29 reached the enumerated optimum. The mean relative gap of 0.92% applies to those benchmarks only.
 
-## Follow-up experiments
+## Final report and follow-up experiments
+
+The [final report](../reports/research.pdf) uses the early candidate library and small-graph benchmarks, fits the boundaries in 2025 and evaluates them on the first ten months of 2026. The six-page text includes references. Two appendices document reproduction and tool use. The public edition leaves personal details and team assignments blank.
 
 The [research supplement in Chinese](../extensions/README.md) adds 109,227,109 eligible yellow taxi trips from January 2024 through October 2026. With 2025 training data, no single feasible move improved the best archived map. Exchanging two zones did. After three iterations, the new fixed map beat the archived fixed map in each of ten 2026 replay months on the composite score. Mean excess during the evening peak increased even though the number of violations fell. Try the [offline exchange demo](../extensions/exchange.html) or run `python -m extensions.verify` after installation.
 
@@ -26,6 +28,8 @@ Use Python 3.12 in a virtual environment, from the repository root.
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 python -m manhattan verify
+python -m extensions.verify
+python -m manhattan.paper --check
 ```
 
 Verification recalculates all 14 tables from the included inputs and solver snapshots in temporary storage. To solve from scratch, run `addpath('solver'); partition_manhattan('all');` in Baltamatica from the repository root. Then use `python -m manhattan rebuild`. Chinese figure labels require Microsoft YaHei or Noto Sans CJK SC. See the [reproduction guide](reproduce.md) and [earlier experiments](../experiments/).

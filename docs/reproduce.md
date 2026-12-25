@@ -1,6 +1,6 @@
 # 从下载到复现
 
-所有主实验命令都在仓库根目录运行。系统分为三层，可以只使用其中一层。
+期末报告的完整核验和北太天元运行顺序见[报告说明](../reports/README.md)。以下第 1 至 3 节介绍早期实验与候选库，2025 年选图与 2026 年回放另见[扩展步骤](../extensions/REPRODUCE.md)。默认从仓库根目录执行。
 
 | 目的 | 必要条件 | 是否改变受版本管理的文件 |
 | --- | --- | --- |
@@ -64,9 +64,12 @@ python -m manhattan verify
 
 `rebuild` 根据当前求解记录更新结果、报告插图和地图。只更新网页可以使用 `python -m manhattan demo`。演示把全部几何轮廓和回放数据内嵌在 [index.html](../demo/index.html) 中。绘图使用微软雅黑或 Noto Sans CJK SC，缺少中文字体时请先安装字体再重绘。
 
-PDF 为人工编排的研究稿，正文数字由 [check_report.py](../manhattan/check_report.py) 做回归核验。更换历史月份或模型后需重新解释数字。重排使用 Windows 中文字体以及带 ctex 的 XeLaTeX。
+早期研究数字由 [check_report.py](../manhattan/check_report.py) 核验。期末报告中的六张正文表和三幅图由 [paper.py](../manhattan/paper.py) 生成。更换月份或模型后需重新解释数字。重排使用 Windows 中文字体以及带 ctex 的 XeLaTeX。附录分工与首页署名见[本地署名说明](../reports/README.md#仅在本地补署名)。
 
 ```sh
+python -m extensions.verify
+python -m manhattan.paper
+python -m manhattan.paper --check
 cd reports
 xelatex -halt-on-error -interaction=nonstopmode -jobname=research study.tex
 xelatex -halt-on-error -interaction=nonstopmode -jobname=research study.tex

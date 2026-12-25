@@ -15,12 +15,20 @@ scores=quality(initial,model);
 [~,index]=min(scores);
 current=initial(index,:);
 trace=[];
+audit=[];
 for step=1:100
     choices=feasible(current,model);
     values=quality(choices,model);
     [best,selected]=min(values);
     cost=quality(current,model);
     trace=[trace;step size(choices,1) cost current];
+    % Record each exact distance separately to check the single-move barrier.
+    distance=sum(choices~=current,2);
+    for radius=1:2
+        local=values(distance==radius);
+        if isempty(local), lowest=inf; else, lowest=min(local); end
+        audit=[audit;step radius numel(local) sum(local<cost-1e-11) lowest];
+    end
     fprintf('Iteration %d: %d options, J %.9f\n',step,size(choices,1),cost);
     if best>=cost-1e-11, break; end
     current=choices(selected,:);
@@ -30,6 +38,12 @@ handle=fopen('tmp/bt_trace.txt','w');
 for index=1:size(trace,1)
     fprintf(handle,'%.16g ',trace(index,:));
     fprintf(handle,'\n');
+end
+fclose(handle);
+handle=fopen('tmp/bt_neighborhood.txt','w');
+assert(handle>=0);
+for index=1:size(audit,1)
+    fprintf(handle,'%d %d %d %d %.16g\n',audit(index,:));
 end
 fclose(handle);
 disp('REFINE_OK');

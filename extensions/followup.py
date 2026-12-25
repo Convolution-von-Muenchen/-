@@ -51,6 +51,7 @@ def neighbors(labels, orders):
 
 def expand(old, training, flow, dates, initial):
     steps = []
+    audit = []
     additional = []
     current = initial.copy()
     orders = training[:, 0].sum(axis=0)
@@ -60,6 +61,18 @@ def expand(old, training, flow, dates, initial):
         additional.append(options)
         block = np.vstack([current, options])
         cost = evaluate(block, training, flow, dates)[:, :, 4].mean(axis=1)
+        distance = np.count_nonzero(block != current, axis=1)
+        for radius in (1, 2):
+            local = cost[distance == radius]
+            audit.append(
+                [
+                    step,
+                    radius,
+                    len(local),
+                    (local < cost[0] - 1e-11).sum(),
+                    local.min(initial=np.inf),
+                ]
+            )
         index = cost.argmin()
         chosen = block[index]
         changed = " ".join(str(zone) for zone in zones[chosen != current])
@@ -73,9 +86,10 @@ def expand(old, training, flow, dates, initial):
     ranks = (merged[:, :, None] == np.arange(1, 5)).argmax(axis=1).argsort(axis=1).argsort(axis=1)
     canonical = np.take_along_axis(ranks, merged - 1, axis=1)
     indices = np.unique(canonical, axis=0, return_index=True)[1]
-    return merged[np.sort(indices)], pd.DataFrame(
+    history = pd.DataFrame(
         steps, columns=["iteration", "feasible", "J", *map(str, zones), "next_changes"]
     )
+    return merged[np.sort(indices)], history, np.array(audit)
 
 
 def run(check=False):
@@ -85,7 +99,10 @@ def run(check=False):
     fit = evaluate(groups, load, od, days)
     allowed = feasible(groups, load[:, 0].sum(axis=0))
     seed = groups[np.argmin(np.where(allowed, fit[:, :, 4].mean(axis=1), np.inf))]
-    extended, history = expand(groups, load, od, days, seed)
+    extended, history, audit = expand(groups, load, od, days, seed)
+    np.testing.assert_allclose(
+        audit, np.loadtxt(INPUT / "baltamatica_neighborhood.txt"), atol=1e-11, rtol=0
+    )
     np.testing.assert_allclose(
         history.iloc[:, :-1].to_numpy(float),
         np.loadtxt(INPUT / "baltamatica_trace.txt"),
@@ -93,6 +110,9 @@ def run(check=False):
         rtol=0,
     )
     if check:
+        np.testing.assert_allclose(
+            audit, np.loadtxt(LOCAL / "bt_neighborhood.txt"), atol=1e-11, rtol=0
+        )
         reported = np.loadtxt(LOCAL / "bt_trace.txt", ndmin=2)
         np.testing.assert_allclose(
             history.iloc[:, :-1].to_numpy(float), reported, atol=1e-11, rtol=0

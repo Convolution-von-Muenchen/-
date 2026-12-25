@@ -4,6 +4,9 @@
 /taxi/
 /taxi.zip
 /*.docx
+/reports/members.tex
+/reports/signed.pdf
+/reports/private/
 *.masv
 *.asv
 *.log

@@ -3,25 +3,27 @@
 **Manhattan Graph Partitioning** · 以地理连通为硬约束，比较跨区行程与分时工作负担。
 
 [![Verify research](https://github.com/Convolution-von-Muenchen/-/actions/workflows/verify.yml/badge.svg)](https://github.com/Convolution-von-Muenchen/-/actions/workflows/verify.yml)
-[研究报告 PDF](reports/research.pdf) · [下载交互地图](https://github.com/Convolution-von-Muenchen/-/raw/refs/heads/main/demo/index.html) · [复现实验](docs/reproduce.md) · [方法与指标](docs/methods.md) · [English](docs/english.md)
+[期末报告 PDF](reports/research.pdf) · [排版源文件与署名说明](reports/README.md) · [下载两区对调演示](https://github.com/Convolution-von-Muenchen/-/raw/refs/heads/main/extensions/exchange.html) · [复现实验](docs/reproduce.md) · [方法与指标](docs/methods.md) · [English](docs/english.md)
 
-假设四支团队分别监测曼哈顿的出租车需求。每组负责一片相连的区域，理想情况下承担约四分之一的工作。我们希望跨组行程尽可能少，又担心某个团队在高峰时段负担过重。**按上车订单划好的边界，换成载客时间来衡量，还公平吗？**
+假设四支团队分别监测曼哈顿的出租车需求。每组负责一片相连的区域，理想情况下承担约四分之一的工作。**当移动任何一个区都会使得分变差时，同时调整两个区能否找到更好的边界？**
 
-![曼哈顿分区对照。左起为固定订单图、固定时长图、平日图和周末图。斜线标明周末换组的四个原始区。](reports/figures/maps.png)
+![原库最优图与联调后的固定图。斜线标出换组的五个区。](reports/figures/paper-districts.png)
 
-> **亲手试一次**　下载 [demo/index.html](demo/index.html) 后用浏览器打开，不用启动服务器。默认日期为 2020 年 2 月 11 日。保留旧分时图与晚高峰，点击「载客时长」。第 3 组的份额从 29.27% 变为 32.35%，超过 30% 的上限。再选择「双图」，在相邻的星期五和星期六之间切换。
+> **复现报告第 4 页**　下载 [exchange.html](extensions/exchange.html) 后离线打开。保持 2025 年和权重 3，依次选择「只移 161」「只移 236」「两区对调」。将权重调到 1，再观察只移 236 区的得分变化。
 
-## 新实验　单区搜索为什么会卡住
+## 期末报告　单区搜索为什么会卡住
 
-我们用 2024 年 1 月至 2026 年 10 月的 **109,227,109 条有效行程**重新检验分区算法。2025 年训练时，从旧库最佳图出发，32 种可行的单区移动全部无法降分。把 Midtown Center 与 Upper East Side North 对调后，局面改变了。
+我们用 2024 年 1 月至 2026 年 10 月的 **109,227,109 条有效行程**重新检验早期研究的分区算法。2025 年训练时，从原库最佳图出发，32 种可行的单区移动全部无法降分。493 种双区调整中，只有互换 Midtown Center 与 Upper East Side North 能降分。
 
 三步搜索共改动 5 区。2026 年 1—10 月回放中，新固定图每月综合得分都比旧库固定图低，平均时长越界从 **1.38 降至 0.83 个百分点**。早高峰改善最明显，晚高峰平均越界幅度却增加了。
 
 [阅读扩展研究](extensions/README.md) · [下载离线两区对调实验](https://github.com/Convolution-von-Muenchen/-/raw/refs/heads/main/extensions/exchange.html) · [重建与复核](extensions/REPRODUCE.md)
 
-扩展研究还用共享单车检验了减少跨组骑行能否减少车辆调拨，并用校园接触网络检验了矩阵指数的截断误差。原报告及页首交互地图保留原始研究时期和口径。
+扩展研究还用共享单车检验了减少跨组骑行能否减少车辆调拨，并用校园接触网络检验了矩阵指数的截断误差。这两项补充实验由扩展研究单独记录。
 
 ## 原研究发现
+
+[早期报告存档](https://github.com/Convolution-von-Muenchen/-/blob/a3e496701eb33456e2328b6ccbdb9de4523a03bd/reports/research.pdf) · [早期分时交互地图](demo/index.html)
 
 我们使用 [NYC TLC 黄色出租车记录](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page)中的 **50,085,053 条有效行程**，覆盖 275 天、64 个原始区和 138 对地理邻区。所有方案在同一批有效订单上比较。下表是 2020 年 1—2 月共 60 天的历史回放。
 
@@ -57,16 +59,18 @@ cd manhattan-partition
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 python -m manhattan verify
+python -m extensions.verify
+python -m manhattan.paper --check
 ```
 
-最后一条命令在临时目录重算 14 张表，检查地理约束、小图穷举、选图规则和报告数字。成功时末行显示 `REPORT_OK`。如需从头求解，在北太天元中将当前目录切换到仓库根目录，执行以下两行。
+最后三条命令分别核验早期研究的 14 张表、扩展回放与期末报告表格。成功标志依次为 `REPORT_OK`、`EXTENSIONS_OK` 和 `PAPER_OK`。如需从头求解，在北太天元中将当前目录切换到仓库根目录，执行以下两行。
 
 ```matlab
 addpath('solver');
 partition_manhattan('all');
 ```
 
-出现 `SOLVE_OK` 后，运行 `python -m manhattan rebuild` 重新生成分析表、图和离线演示。详见[从原始数据复现](docs/reproduce.md)。
+出现 `SOLVE_OK` 后，按[期末报告复现步骤](reports/README.md)继续执行 2025 年的完整邻域搜索。数据准备及早期回放见[从原始数据复现](docs/reproduce.md)。
 
 ## 仓库导航
 

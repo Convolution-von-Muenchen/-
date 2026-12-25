@@ -43,6 +43,8 @@ jobs:
         run: python -m manhattan verify
       - name: Replay 2024–26 taxi maps and check bike and school summaries
         run: python -m extensions.verify
+      - name: Verify tables and key comparisons in the final paper
+        run: python -m manhattan.paper --check
       - name: Audit both original baselines
         working-directory: experiments/taxi
         run: |

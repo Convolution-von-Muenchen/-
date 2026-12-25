@@ -1,191 +1,282 @@
-\documentclass[UTF8,a4paper,12pt,fontset=windows]{ctexart}
-\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=25pt]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fancyhdr,hyperref}
-\definecolor{ink}{HTML}{142F42}
-\definecolor{teal}{HTML}{00695F}
-\definecolor{graytext}{HTML}{456074}
-\definecolor{linegray}{HTML}{B8CBD1}
-\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={出租车运营分区的跨区代价与时段负载}}
+% !TeX program = xelatex
+% Public, anonymous build: xelatex -jobname=research study.tex (run twice).
+% For a private submission use signed.tex and the untracked members.tex.
+\documentclass[UTF8,a4paper,12pt,fontset=windows,scheme=plain]{ctexart}
+\usepackage[left=23mm,right=23mm,top=23mm,bottom=22mm,headheight=26pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fancyhdr,fontspec,caption}
+\usepackage{hyperref}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
 \setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
-\setlength{\abovedisplayskip}{6pt}
-\setlength{\belowdisplayskip}{6pt}
-\linespread{1.36}
+\setmonofont{lmmono10-regular.otf}[Scale=0.99,Ligatures=NoCommon]
+\definecolor{ink}{HTML}{152F40}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{muted}{HTML}{415A69}
+\definecolor{pale}{HTML}{B8CACD}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdftitle={时变需求下曼哈顿出租车运营分区的连通划分与负载均衡},
+ pdfsubject={数值方法课程期末报告},pdfauthor={},
+ pdfkeywords={图划分，谱排序，局部搜索，载客时长，时间外检验}}
+\ctexset{section={format=\sffamily\bfseries\color{ink}\fontsize{16bp}{22bp}\selectfont,
+ number=\arabic{section},name={,},aftername=\quad,beforeskip=9pt,afterskip=4pt},
+ subsection={format=\sffamily\bfseries\color{teal}\fontsize{12.4bp}{18bp}\selectfont,
+ beforeskip=7pt,afterskip=2pt,aftername=\quad}}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font=small,labelfont=bf,labelsep=quad,skip=4pt}
 \pagestyle{fancy}
 \fancyhf{}
-\newcommand{\seriesname}{曼哈顿交通分区}
-\fancyhead[L]{\small\sffamily\color{teal}数值方法\quad / \quad 图划分实验}
-\fancyhead[R]{\small\sffamily\color{graytext}\seriesname}
-\fancyfoot[L]{\footnotesize\sffamily\color{graytext}研究工作稿\quad $\cdot$\quad 纽约黄色出租车　2019.07—2020.03}
-\fancyfoot[R]{\small\sffamily\color{teal}\thepage}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{linegray}\leaders\hrule height .65pt\hfill}}
-\newcommand{\start}[2]{\noindent{\sffamily\bfseries\color{teal}\small #1}\par\vspace{1pt}{\sffamily\bfseries\color{ink}\fontsize{21}{27}\selectfont #2\par}\vspace{4pt}}
-\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{teal}\fontsize{14}{19}\selectfont #1\par}\nobreak}
-\newcommand{\note}[1]{{\small\color{graytext}#1\par}}
-\newcommand{\markit}[1]{{\sffamily\bfseries\color{ink}#1}}
-\newcommand{\plot}[1]{\par\noindent\includegraphics[width=\linewidth]{figures/#1.png}\par}
-\newcommand{\tbl}[2]{\par\begingroup\small\renewcommand{\arraystretch}{1.17}\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule #2 \bottomrule\end{tabular*}\par\endgroup}
-\newcommand{\source}[2]{\href{#1}{#2}}
+\fancyhead[L]{\sffamily\small\color{teal}数值方法课程期末报告}
+\fancyhead[R]{\small\color{muted}曼哈顿出租车运营分区}
+\fancyfoot[C]{\small\color{muted}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{pale}\leaders\hrule height .55pt\hfill}}
+\renewcommand{\normalsize}{\fontsize{12bp}{18bp}\selectfont
+ \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+ \setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}}
+\renewcommand{\small}{\fontsize{10.5bp}{15.5bp}\selectfont}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.3em}
 \raggedbottom
+\newcommand{\key}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\note}[1]{\par{\small\color{muted}\noindent #1\par}}
+\newcommand{\tab}[4]{\par\begingroup\small
+ \captionof{table}{#1}\label{#2}\renewcommand{\arraystretch}{1.11}
+ \noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#3@{}}\toprule
+ #4\bottomrule\end{tabular*}\par\endgroup}
+\newcommand{\plot}[3]{\par\begingroup\centering
+ \includegraphics[width=\linewidth]{figures/#1.png}\par
+ \captionof{figure}{#2}\label{#3}\endgroup}
+\newcommand{\person}[2]{姓名\,\underline{\makebox[26mm]{\strut#1}}\quad 学号\,\underline{\makebox[30mm]{\strut#2}}}
+\newcommand{\nameA}{}\newcommand{\nameB}{}\newcommand{\nameC}{}\newcommand{\nameD}{}
+\newcommand{\idA}{}\newcommand{\idB}{}\newcommand{\idC}{}\newcommand{\idD}{}
+\newcommand{\taskA}{}\newcommand{\taskB}{}\newcommand{\taskC}{}\newcommand{\taskD}{}
+\ifdefined\privatecopy\input{members.tex}\fi
+\input{tables.tex}
 \begin{document}
-\color{ink}
-\start{01 \quad 研究问题}{四支团队管曼哈顿，怎样划区才公平？}
-一家出租车运营方若把需求监测交给四支规模相近的团队，希望各组负责约四分之一的载客任务，边界连续，跨组行程尽量少。能否用一张地图同时覆盖全天和早晚高峰？若周末允许少量地区换组，收益有多大？
+\normalsize
+\pdfbookmark[1]{题名与摘要}{opening}
+{\centering
+{\sffamily\bfseries\color{ink}\fontsize{20bp}{27bp}\selectfont
+时变需求下曼哈顿出租车运营分区的\\[2pt]连通划分与负载均衡\par}
+\vspace{5pt}
+{\small\person{\nameA}{\idA}\hfill\person{\nameB}{\idB}\par
+\person{\nameC}{\idC}\hfill\person{\nameD}{\idD}\par}}
+\vspace{7pt}
+{\small\noindent\key{摘　要}\quad
+针对四支团队分片监测出租车需求的情境，本文研究地理连通约束下的跨组行程与分时载客负担。采用谱排序和地理投影生成可行分区，再用北太天元比较单区移动与两区联合调整。以 2025 年数据选图时，全部 32 种可行单区移动均使目标值上升，而 493 种双区调整中恰有一种能使其下降。经过三步搜索，共有五个原始区换组。2026 年前十个月的回放显示，新固定图的月均综合得分从 0.75541 降至 0.72898，平均时长越界从 1.38 降至 0.83 个百分点。早高峰改善最明显，晚高峰的平均越界却由 0.24 增至 0.37 个百分点。\par
+\noindent\key{关键词}\quad 连通图划分\quad 谱排序\quad 邻域搜索\quad 载客时长\quad 时间外检验\par}
 
-\plot{maps}
-\note{图 1\quad 以纽约 TLC 的 64 个原始区为单位，颜色代表团队，白线为原始区界。左两图按不同负载选定固定边界，右两图按星期切换。斜线标出双图间换组的 4 个区。}
+\section{问题背景}
+设运营方将曼哈顿划给四支规模相同的团队。每支团队负责一片地理相连的区域，跨组行程可能需要两支团队协同跟踪。若只追求跨组行程少，业务繁忙的地区可能集中在同一组。即便四组订单数相近，长途订单较多的一组也可能承担更长的载客时间。
 
-\sub{一个被订单数掩盖的晚高峰}
-2020 年 2 月 11 日 16—19 时，按旧版分时方案，第 3 组接到 10,341 单，占 29.27\%，落在 20\%—30\% 的目标范围。把每单从上车到下车的秒数相加，这组却占 32.35\%。同一套边界，按订单看四组都达标，按载客时长看最大越界达 2.35 个百分点。整个 1—2 月，旧方案晚高峰按订单越界 0 天，按时长越界 34 天。
+以图~\ref{fig:maps} 左侧的基准分区为例。2025 年 11 月 30 日，四组全天订单份额均在 20\% 至 30\% 之间。其中第 3 组接到 25,360 单，订单份额为 29.43\%，载客时长却占 32.42\%。按订单判断，这一天各组都达标。改用时长，第 3 组超出上限 2.42 个百分点。全年有 17 天按订单量判断全部达标，按载客时长判断却有团队越界。
 
-\sub{先明确运营目标，再选择地图}
-\markit{希望多数班次负担接近}\quad 在 1—2 月回放中，固定订单图的平均时长越界为 0.75 个百分点，低于固定时长图的 1.42 点。训练时直接优化时长的优势没有延续到冬季。
-
-\markit{希望减少跨组行程}\quad 如果接受平均时长越界升到 1.37 点，预算方案可将日均跨区占比从订单图的 56.94\% 降至 55.95\%。不同业务偏好需要明确的代价表。
-
-\note{这里是用历史行程设计的运营情境。团队、任务归属与容忍度都是研究假设。跨区占比反映潜在协作需求，载客时长不含候客和空驶，结果不能直接解释为实际成本、等待时间或排班人数。}
-
-\newpage
-\start{02 \quad 数学模型与数值求解}{让地理连通、跨区行程和负担进入同一模型}
-\markit{数据与边界}\quad \source{https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page}{纽约市 TLC 黄色出租车记录与区界}覆盖 2019 年 7 月至 2020 年 3 月。取曼哈顿最大相连部分，排除 Marble Hill 与 Roosevelt Island。64 个顶点间共享边界长于 1 英尺即相邻，共 138 条边。保留核心区上车、下车编号在 1 至 265 且历时 1—120 分钟的 50,085,053 单。订单与时长使用相同行程。
-
-\sub{一个分区，两个分母}
-令 $z_i$ 为原始区 $i$ 的组号。每天 $d$ 的跨区占比 $C_d$ 只看两端都在核心区、起终点原始区不同的订单。$f_{ijd}$ 为全天有向单量，$B$ 是相邻原始区中分属不同组的边数占比。$B$ 衡量边界切断的邻接关系，不度量实际边界长度。
-\[
- C_d=\frac{\sum_{i\ne j}f_{ijd}\,\mathbf{1}(z_i\ne z_j)}
-                 {\sum_{i\ne j}f_{ijd}},\qquad
- B=\frac{1}{138}\sum_{\{i,j\}\in A}\mathbf{1}(z_i\ne z_j).
-\]
-负载包括驶出核心区和同区的订单，按上车地归组。全天、早 7—10、晚 16—19 三个窗口分别统计上车单量或整单载客秒数。令 $s_{gdt}$ 为组 $g$ 在该日该窗口的份额，定义超过容忍范围的最大幅度 $e_{dt}$ 及其平均 $E$。
-\[
- e_{dt}=\max\{0,\max_g |s_{gdt}-1/K|-\tau\},\qquad
- E=\frac{1}{3D}\sum_{d,t} e_{dt}.
-\]
-三个窗口等权，早晚高峰因此得到额外关注。$K=4,\;\tau=0.05$ 时，任一组低于 20\% 或高于 30\% 都会越界。每组须地理连通，含 5—36 个原始区，训练期合计上车份额在 15\%—35\%。这项硬约束允许个别班次越界。
-\sub{北太天元求解}
-\[
- \min_z J=(1-\lambda)\overline C+\lambda\max_d C_d+\beta B+\gamma E.
-\]
-主比较固定 $(\lambda,\beta,\gamma)=(0.5,0.5,3)$。用 12 个地理投影与 9 个谱排序生成起点，按前缀和筛选切分位置，逐组验证连通。依次尝试单点、两点换组与多起点搜索。汇总不同目标的搜索记录后，用同一个候选库重排订单图和时长图。权重表达偏好，未用运营成本标定。算法细节见附录 A。
+本文以纽约市出租车与豪华轿车委员会（TLC）的行程记录和区界为依据\cite{tlc,dict}，检验两个问题。第一，允许两个原始区同时换组，能否改进单区移动已无法改进的边界？第二，需求随季节改变时，一张经过联调的固定图能否维持优势？
+\vspace{6pt}
+\plot{paper-districts}{2025 年拟合的两张分区图。颜色表示团队，斜线标出换组区域。区号来自 TLC。}{fig:maps}
 
 \newpage
-\start{03 \quad 负载度量}{直接优化时长，为何到冬天反而更差？}
-用 7—10 月确定边界，11—12 月验证，2020 年 1—2 月回放。下表统一评价时长越界 $E$，单位为百分点。订单、时长两条路线只改变目标里的负载定义，约束、样本、其他权重和候选库完全相同。
+\section{数据与数学模型}
+\subsection{空间范围和时间切分}
+以曼哈顿最大地理连通分量中的 64 个 TLC 出租车区为顶点。若两区共享边界长于 1 英尺，则在二者之间连边，得到含 138 条无向边的图 $G=(V,A)$。地理相邻只反映区界接触，未计桥隧和路网通行时间。
 
-\tbl{lrrrrr}{固定分区 & 训练 & 验证 & 回放 & 回放跨区 & 回放早高峰越界 \\\midrule
-订单图 & 1.00 & 0.85 & 0.75 & 56.94\% & 14 / 60 天\\
-时长图 & 0.53 & 0.91 & 1.42 & 57.18\% & 59 / 60 天\\
-预算图 & 0.99 & 0.93 & 1.37 & 55.95\% & 43 / 60 天\\}
-\plot{temporal}
-\note{图 2\quad 左图灰底为验证期，浅橙为额外的 3 月压力测试。右图各柱独立计算越界后取日均。全天时长图表现较好，早高峰的差距改变了三窗口平均值的排序。}
+按上车所在的当地月份读取黄色出租车记录。保留在核心区内上车、下车区号为 1 至 265、历时 60 至 7,200 秒的行程。表~\ref{tab:sample} 中三个时期各有用途，彼此不连续。早期数据用于生成候选图，2025 年重新评价这些图并搜索新边界。2026 年的行程不参与两张年度固定图的选择。
+\tab{各阶段的样本与用途（行程单位为单）}{tab:sample}{lrrrl}{
+观测期 & 天数 & 有效上车 & 核心区内异区行程 & 用途\\\midrule
+\SampleRows}
 
-\sub{定位第 1 组的早高峰变化}
-两套固定图只差 4 个原始区。时长图把 Upper East Side South 划给北部第 1 组。将各期早高峰的秒数汇总，这组的份额从训练期 29.31\% 升至回放期 32.68\%。把各原始区的订单数、平均单程时长依次替换为回放值，再对两种替换顺序取平均，地点分布变化贡献 2.31 点，单程时长变化贡献 1.07 点。这是份额的算术分解，不能推断出行行为变化的原因。
+\subsection{跨组行程与地理边界}
+设 $z_i\in\{1,2,3,4\}$ 是区 $i$ 的组号，$V_g=\{i:z_i=g\}$。每个诱导子图 $G[V_g]$ 须连通，且 $5\le |V_g|\le36$。每次选图时还要求各组占所用历史窗口有效上车总量的 15\% 至 35\%，避免一组长期承担极少或极多订单。
 
-\sub{换一个高峰统计口径}
-若有订单 9:50 上车，10:20 下车，主口径计入 30 分钟。改按高峰实际重叠分钟统计则计入 10 分钟，也补入 7 点前开始的跨窗行程。回放中订单图、时长图的三窗口平均越界分别为 0.75 和 1.45 点，排序保持。按 7 天成块配对重抽，主口径两图之差为 0.66 点，95\% 区间为 $[0.41,0.88]$ 点。
+记 $f_{ijd}$ 为第 $d$ 天从 $i$ 到 $j$ 的行程数。跨组占比 $C_d$ 只看起终点均在 $V$ 内且原始区不同的行程。$B$ 是被组界切断的邻接边占比。
+\begin{equation}
+ C_d=\frac{\sum_{i,j\in V,\,i\ne j}f_{ijd}\,\mathbf 1\{z_i\ne z_j\}}
+ {\sum_{i,j\in V,\,i\ne j} f_{ijd}},\qquad
+ B=\frac{1}{|A|}\sum_{\{i,j\}\in A}\mathbf 1\{z_i\ne z_j\}.
+ \label{eq:cut}
+\end{equation}
 
-\newpage
-\start{04 \quad 多目标取舍}{降低跨区占比，要多承受多少负载偏差？}
-把平均时长越界限制为 $E\leq\varepsilon$，在连通和规模约束下最小化 $\overline C$。本节单独观察两个业务指标，暂时令最坏日和邻接惩罚权重为零。在最终候选库中，若没有另一张图两项都不差且至少一项更好，就保留该点。去重后得到 44 个非支配点，只代表搜索到的方案。
-
-\plot{frontier}
-\note{图 3\quad 左图灰点为候选分区，折线表示放宽上限后库内能达到的最低跨区占比。右图每条细线连接同一方案的训练与回放结果。星号标出 1 点预算方案。}
-
-\tbl{rrrrr}{训练上限（点） & 训练越界 & 训练跨区 & 回放越界 & 回放跨区\\\midrule
-0.10 & 0.09 & 64.60\% & 0.23 & 64.09\%\\
-0.25 & 0.24 & 60.92\% & 0.75 & 59.73\%\\
-0.50 & 0.47 & 58.54\% & 0.87 & 57.44\%\\
-1.00 & 0.99 & 57.02\% & 1.37 & 55.95\%\\
-2.00 & 1.73 & 56.32\% & 1.89 & 55.36\%\\
-6.00 & 5.77 & 54.11\% & 6.14 & 52.86\%\\}
-
-\sub{约束越严，最后一点改善越昂贵}
-训练预算从 1 点收紧至 0.5 点，日均跨区增加 1.52 个百分点。继续收紧至 0.1 点，又增加 6.07 个百分点。零越界在候选库内没有解，无法据此断定全图无解。
-
-预算图从训练上限不超过 1 点的方案中，选验证期也达标且跨区最低的一张。它在验证期越界 0.93 点，回放升至 1.37 点。\markit{训练预算不能保证未来达标。}若 1 点是管理红线，就需要按新数据持续检查。
-\newpage
-\start{05 \quad 按星期切换}{周末换四个区，能缓解哪个班次的压力？}
-把周一至周五和周六、周日分开，节假日也按星期归类。各用一张固定地图。两张地图中同一颜色应代表同一团队，所以先尝试 $4!=24$ 种编号对应，取换组原始区最少的对应。用 $h$ 表示这个最小数量，$p=89/123$ 为训练期平日占比。
-\[
- h=\min_{\pi}\sum_{i=1}^{64}\mathbf{1}(z_i^{\text{平}}\ne\pi(z_i^{\text{休}})),\qquad
- J_{\text{双}}=pJ_{\text{平}}+(1-p)J_{\text{休}}+\eta h/64 .
-\]
-$J_{\text{平}},J_{\text{休}}$ 各自在对应日期内计算最坏日和平均时长越界。单图基线强制 $h=0$，评分规则完全相同。比较时令 $\eta=0$ 并限制换组上限，另扫描 $\eta$ 观察切换代价。比例惩罚表示一次换图涉及的范围，不估算真实换班工时。
-
-\tbl{lrrrrr}{实际换组数 & 训练评分 & 验证评分 & 回放跨区 & 回放越界 & 晚高峰越界天数\\\midrule
-0（单图） & 0.69371 & 0.69420 & 57.18\% & 1.42 & 35\\
-2 & 0.69117 & 0.69054 & 57.22\% & 1.19 & 16\\
-4 & 0.69063 & 0.69048 & 57.30\% & 1.11 & 18\\
-8（不限） & 0.68969 & 0.68941 & 57.45\% & 1.08 & 20\\}
-\note{每类日期的权重按当期天数计算。评分越低越好。越界按平均时长计，单位为百分点。回放共 60 天。若按惩罚系数选择，$\eta=0,0.025,0.10$ 分别对应 8、2、0 个区换组。}
-
-\sub{哪些区真的要换组}
-假设每次换图最多允许 6 个区变更归属，在满足上限的方案中用验证评分选择。4 区方案涉及 Flatiron、Kips Bay、Meatpacking/West Village West 和 Midtown South，合计占回放期上车量 6.68\%。它与 2 区方案验证分差只有 0.00006，若只关心晚班，2 区方案也值得考虑。
-
-\sub{比较基准改变，结论也会改变}
-相对同口径单图，4 区双图的日均跨区增加 0.12 点，时长越界减少 0.30 点，后者的配对区间为减少 0.23—0.36 点。晚高峰越界由 35 天降至 18 天，早高峰仍有 59 天。固定订单图只在 14 个早高峰越界，且平均时长越界更小。若希望控制最坏一批日期，双图的日均越界第 95 百分位是 2.22 点，优于订单图的 3.00 点。
+\subsection{分时负载与目标函数}
+按上车地点和上车时刻，把整单载客秒数计入全天及相应高峰，含同区和驶出核心区的订单。取全天、早高峰（7 至 10 时）、晚高峰（16 至 19 时）三个窗口，区间左闭右开。记 $s_{gdt}$ 为第 $d$ 天窗口 $t$ 内第 $g$ 组的载客秒数占比。对含 $D_m$ 天的月份 $m$，定义
+\begin{equation}
+ e_{dt}=\max\!\left\{0,\max_g|s_{gdt}-0.25|-0.05\right\},\qquad
+ E_m=\frac{1}{3D_m}\sum_{d\in m}\sum_t e_{dt}.
+ \label{eq:load}
+\end{equation}
+例如四组占比分别为 18\%、25\%、25\%、32\%，则最大越界为 2 个百分点。三个窗口等权，使高峰额外受到关注。以 $\overline C_m$ 和 $W_m$ 分别表示月内 $C_d$ 的均值与最大值，选图时最小化 $M$ 个月的等权平均分
+\begin{equation}
+ J_m(z)=\tfrac12(\overline C_m+W_m+B)+\gamma E_m,\qquad
+ J(z)=\frac1M\sum_{m=1}^M J_m(z),\quad \gamma=3.
+ \label{eq:cost}
+\end{equation}
+\noindent 各比例均以小数代入。权重反映对均衡的偏好，未用真实的运营费用标定。
 
 \newpage
-\start{06 \quad 数值误差与结论}{算法离最优还有多远？}
-从 6 个真实中心区分别生长出 12 和 14 个原始区的相连子图。子图只统计内部跨区行程，负载仍计入驶出子图的订单。每图划为四组，每组 2—7 个区，保留 15\%—35\% 的订单硬约束。对每个图，枚举所有不计组号的连通可行分区，用北太天元逐个打分。取 $\gamma=0,3,10$，其余权重同主模型，共 36 次。相对误差为 $(J-J^\star)/J^\star$。
-\plot{exact}
-\note{图 4\quad 每条浅线是一组图和权重。每步保留已有最优解。多起点取排序候选中目标最好的至多 5 个不同划分，分别执行单点和两点改进。}
+\section{数值算法与精度检验}
+\subsection{从连续谱排序构造离散分区}
+参考归一化谱聚类的矩阵构造\cite{luxburg}，将每天核心区内的双向异区流量除以当日异区总量，再逐日平均，得到零对角的对称矩阵 $F$。令 $H$ 为地理邻接矩阵除以 138，构造
+\begin{equation}
+ W=F+\alpha H,\qquad D_{ii}=\sum_j W_{ij},\qquad
+ D^{-1/2}WD^{-1/2}v_2=\lambda_2v_2 .
+ \label{eq:eig}
+\end{equation}
+这里 $\lambda_2$ 为第二大特征值。以 $D^{-1/2}v_2$ 的分量排序，使相似区域有机会在序列上靠近。取 $\alpha=0,0.01,0.03,0.1,0.3,1,3,10$，再单独用 $H$ 排序。另将各区质心沿间隔 $15^\circ$ 的 12 个方向投影，补充几何上紧凑的候选。
 
-\tbl{lrrr}{求解阶段 & 达到精确最优 & 平均相对误差 & 最大相对误差\\\midrule
-排序切分后选优 & 4 / 36 & 8.54\% & 47.64\%\\
-加入单点移动 & 13 / 36 & 5.74\% & 38.71\%\\
-加入两点联调 & 19 / 36 & 2.84\% & 35.73\%\\
-多起点搜索 & 29 / 36 & 0.92\% & 14.29\%\\}
+沿每种顺序枚举四段连续切分。用订单量前缀和剔除各段或剩余部分不可能满足规模限制的切法，再从每组任一顶点沿组内边逐层扩张，检查能否到达全部组内顶点。合并不同权重与负载口径下的局部搜索记录，去除仅组号不同的重复图，得到 22,283 张原库地图。其中 21,433 张满足 2025 年的选图约束。
 
-\sub{失败案例比平均数更有解释力}
-第 7 图以 TLC 87 为中心，含 14 个原始区，有 120 种可行划分。$\gamma=10$ 时，单点停在 1.39581，两点降至 1.31933，多起点未再改进。穷举最优为 1.15438。强均衡惩罚下，局部改进仍可能停在较差分区。小图误差不能当作 64 区的误差上界。
+\subsection{从单区移动到两区联调}
+成对交换是经典图划分算法的一种思路\cite{kl}。本文允许两区分别移向任意其他组，只检查调整后的连通性、规模与上车份额。每轮从当前图出发，枚举所有恰改一个区或两个区的方案，检查约束前共有
+\begin{equation}
+ N=64\times 3+\binom{64}{2}3^2=18\,336.
+\end{equation}
+用北太天元分批计算可行图的 $J$。若最优邻居比分区现值低逾 $10^{-11}$，则更新并重新枚举，否则停止。每轮严格下降，可行图总数有限，因而不会循环。程序另设 100 轮保护上限，本次在第 4 轮按下降阈值停止。
 
-\sub{建议保留哪张图}
-若运营方主要关心平常班次的平均负载，先保留订单单图，同时按时长监测。若跨组协作负担更重，可参考第 4 页的预算表。若晚班和极端日期更重要，试比较两区与四区切换。只有补齐供给、空驶和交接成本，才能把这些取舍换算成排班收益。
-
-\newpage
-\start{附录 A \quad 复现与稳健性}{从谱排序到可行解，再检查参数敏感性}
-\sub{候选生成和核验}
-令 $F$ 为每日对称化、按非对角无向总量归一后再逐日平均的流量矩阵，$H$ 为邻接矩阵除以 138。对 $W=F+\alpha H$ 取 $\alpha=0,0.01,0.03,0.1,0.3,1,3,10$，另取纯地理图。$D$ 为度矩阵。求 $D^{-1/2}WD^{-1/2}$ 的第二大特征值对应向量 $v_2$，按 $D^{-1/2}v_2$ 排序。另对质心每隔 $15^\circ$ 投影。方法背景见 \source{https://arxiv.org/abs/0711.0189}{von Luxburg (2007), A Tutorial on Spectral Clustering}。
-
-每种排序枚举连续分段，先按规模及剩余容量剪枝，再在邻接图上扩张验证可达性。3,570 条初始记录含重复。单点只移向相邻组，两点允许不同点同时向各自原先相邻的组移动，检查移动后的硬约束。每步取最佳下降，阈值 $10^{-11}$，上限 100 步。合并不同权重、日期类型和预算搜索，得到 22,466 条记录，消除组号等价后为 22,283 张图。
-
-双图先用最优同图评分作上界，若一侧加上另一侧的最低分已超界就剪去，保留 $23\times104$ 对候选。惩罚非负且同图总可行，故剪枝安全。独立程序用线性指派复核最小换组数，重算全部候选的 9 列指标，最大绝对差小于 $10^{-14}$。小图用按最小编号递归覆盖与两两合并互补集合两种枚举交叉核验，共 1,919 个可行划分。
-
-\sub{改变一个设置，回放结果如何变化}
-\tbl{lll}{设置 & 取值 & 回放日均跨区（\%）\\\midrule
-$\gamma$，固定 $\lambda=\beta=0$ & 0 / 1 / 3 / 10 / 50 & 52.86 / 55.95 / 57.44 / 58.10 / 64.85\\
-$\beta$ & 0 / 0.1 / 0.5 / 1 / 2 & 55.95 / 57.44 / 57.18 / 57.18 / 57.61\\
-$\lambda$ & 0 / 0.25 / 0.5 / 0.75 / 1 & 57.18 / 57.18 / 57.18 / 57.18 / 57.63\\
-$\tau$（点） & 2 / 3 / 5 / 7.5 / 10 & 57.24 / 57.24 / 57.18 / 54.88 / 54.47\\
-训练天数 & 7 / 14 / 30 / 60 / 123 & 57.59 / 57.82 / 57.59 / 57.82 / 57.61\\
-组数 $K$ & 3 / 4 / 5 & 46.51 / 57.61 / 65.59\\}
-\note{前四行用公共候选库。后两行用相同的单起点单点法重新训练，截止 10 月 31 日，因此四组基线不同。组数改变时硬约束改为 $[0.6/K,1.4/K]$，$\tau=0.2/K$。增加组数本身提高跨组可能，不能据此推荐少设团队。完整负载、最坏日和边界数据见 sensitivity.csv。}
+\subsection{用可穷举的子图衡量搜索误差}
+从 6 个中心各取 12 区、14 区的相连子图，每组允许 2 至 7 区，保留订单量硬约束。对 1,919 张可行图逐一评分，以最优值 $J^\star$ 为基准。取 $\gamma=0,3,10$，得到 36 组对照。小图取 2019 年 7 至 10 月的数据，沿用早期算法，双区移动限于各自原先相邻的组，最坏日取整个训练期的最大值。
+\tab{小图相对误差 $(J-J^\star)/J^\star$（\%）}{tab:exact}{lrrr}{
+求解阶段 & 命中最优次数 & 平均相对误差 & 最大相对误差\\\midrule\ExactRows}
+多起点从排序候选中选至多五张得分最低的不同分区，分别做单区和双区改进，保留最佳解。平均误差降至 0.92\%，仍有 7 次未命中最优。子图互有重叠，且邻域与全图实验不同，表~\ref{tab:exact} 不能给出 64 区问题的误差上界。
 
 \newpage
-\start{附录 B \quad 时间外检验}{更新边界能否跟上需求变化？}
-\tbl{lrrr}{数据用途 & 天数 & 有效上车行程 & 跨区指标分母合计\\\midrule
-2019 年 7—10 月训练 & 123 & 23,385,098 & 20,524,105\\
-2019 年 11—12 月验证 & 61 & 12,434,576 & 10,892,690\\
-2020 年 1—2 月回放 & 60 & 11,536,872 & 10,178,931\\
-2020 年 3 月压力测试 & 31 & 2,728,507 & 2,394,134\\}
-\note{日期和上下车区域条件筛选后共 50,556,651 条，时长筛选剔除 471,598 条。跨区取各天比例的算术平均。旧版已查看 1—2 月，故此处只称回放。3 月在选图规则固定后查看，未用于选图。}
+\section{单区搜索的局限与两区联调的作用}
+\subsection{对调两个区能抵消负载变化}
+以 2025 年原库中 $J$ 最低的可行图为起点，考虑第 2 组的中城中心（161 区）和第 1 组的上东区北部（236 区）。表~\ref{tab:swap} 将对调拆成两次独立试验。
+\tab{2025 年同一起点下四种可行方案的比较}{tab:swap}{lrrrrr}{
+调整方式 & 第 1 组订单 & 第 2 组订单 & 日均跨组 & 时长越界 & $J$\\\midrule
+\ExchangeRows}
+\note{订单份额与跨组占比的单位为 \%，越界单位为百分点。四种方案均满足硬约束。}
 
-\sub{每月只用此前四个完整月}
-看到时长图冬季失效后，补做以下探索。每月重建图和候选库，下一月评估，固定图始终使用 7—10 月训练结果。表内为平均时长越界，单位为百分点。括号是与上月地图对齐后需换组的原始区数。
+只把 236 区移给第 2 组，跨组占比下降 1.83 个百分点，但平均越界增加约 1.34 个百分点。两区对调后，第 2 组同时移出 161 区，两项变化部分抵消，平均越界降到 0.91 个百分点。
 
-\tbl{lrrrr}{月份 & 订单固定 & 订单更新 & 时长固定 & 时长更新\\\midrule
-11 月 & 0.73 & 0.73（0） & 0.90 & 0.90（0）\\
-12 月 & 0.97 & 0.83（6） & 0.92 & 0.72（7）\\
-1 月 & 0.67 & 0.72（2） & 1.43 & 0.88（1）\\
-2 月 & 0.85 & 1.83（4） & 1.40 & 0.96（0）\\}
-四个月按天加权后，更新使时长图的越界由 1.16 降至 0.86 点，订单图却从 0.80 升至 1.02 点。首月两法相同，实际只有三次更新，训练窗口高度重叠，尚不足以确定最优更新周期。
+\subsection{对均衡权重的敏感性}
+固定这四张图，令 $\Delta J=\Delta J_0+\gamma\Delta E$，其中 $J_0$ 为不含越界惩罚的部分。只移 236 区的临界权重为 $-\Delta J_0/\Delta E\approx1.472$。超过该值，减少跨组行程带来的收益不足以抵消新增越界。对调方案两项差值均为负，故任意 $\gamma\ge 0$ 时都优于起点。
+\plot{paper-weight}{不同越界权重下三种调整相对原图的得分变化。负值表示改善，虚竖线标出主实验取值。}{fig:weight}
 
-\sub{3 月压力测试与适用范围}
-3 月首末七天日均有效上车量由约 19.83 万降至 0.83 万。此月预算、订单、双图、时长四种方案的时长越界分别为 1.81、2.63、4.33、4.57 点。低流量日仍与普通日等权，份额也更易波动。该月用于展示失效风险，不用于预测其他年份。
+\subsection{逐轮核验}
+\tab{每轮可行邻居中能降低目标值的方案数（改善数 / 可行数）}{tab:steps}{crrrr}{
+轮次 & 当前 $J$ & 恰改一区 & 恰改两区 & 接受的区号\\\midrule
+\SearchRows}
+前两轮各只有一种双区调整能降分。第三轮只需移动 158 区，第四轮的 438 个可行邻居均无法改进。沿途可行邻居与原库合并去重后共 23,978 张图。
 
-\note{配对区间按相同日期作差，循环抽取连续 7 日块拼至原长度，重复 5,000 次，报告 2.5\% 和 97.5\% 分位数。它只反映给定地图的日期波动，不含重新训练和挑选模型的不确定性。}
-\note{原始字段见 \source{https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf}{TLC 黄色出租车数据字典}。数据清单、北太天元主程序、预处理及独立校验程序随包提供。AI 协助设计实验、编写程序、复核计算并制作图文初稿。正式提交前需由小组复核并补充真实署名与分工。}
+\newpage
+\section{2026 年时间外检验}
+\subsection{搜索范围与更新频率}
+对原库和扩充库分别采用两条规则。固定方案使用 2025 年全年最优的库内可行图，回放期内不换组。滚动方案在每月初用此前三个完整月重新选图，按历史平均 $J_m$ 最低的可行图执行，不使用当月行程。两种滚动方案各自从本库固定图出发。
+
+不同图的组号可以任意置换。记 $S_4$ 为四个组号的全排列集合，取与上月对齐后换组最少的原始区数 $h_m$。为反映调整负担，回放时加入假定的切换代价，选图时不加入。十个月的综合得分为
+\begin{equation}
+ h_m=\min_{\pi\in S_4}\sum_{i\in V}\mathbf 1\{z_{i,m}\ne\pi(z_{i,m-1})\},
+ \qquad S=\frac{1}{10}\sum_{m=1}^{10}\left(J_m+0.05\,h_m/64\right).
+\end{equation}
+\tab{2026 年 1—10 月四种方案的回放表现（得分越低越好）}{tab:replay}{lrrrrrr}{
+方案 & 日均跨组 & 最坏日跨组 & 边界占比 & 时长越界 & 换组区次 & $S$\\\midrule
+\ReplayRows}
+\note{前三个比例列单位为 \%，越界单位为百分点。最坏日跨组取各月最大值的平均，换组区次为十个月合计。固定图之间首次迁移的费用另计。}
+
+\plot{paper-replay}{2026 年两张固定图的回放表现。左图逐月计分，右图对 304 天等权平均。}{fig:replay}
+
+\subsection{固定图的改善幅度与换组代价}
+扩库固定图的月均得分降低 0.02643，其中 $3E_m$ 的月均降幅贡献约 62.3\%。各月得分都更低，差距在 2 月最大（0.03962），7 月最小（0.00716）。即使把原库固定图切换到新图的五区调整代价摊入十个月，新图得分也只升至 0.72937。
+
+在原库内，滚动更新比固定分区得分更低，日均跨组占比也最低。扩库后，滚动方案共调整 13 区次，计费前月均 $J$ 为 0.72978，已略高于固定图的 0.72898。对这段样本而言，改进初始边界比继续逐月调整更有价值。两者分差很小，尚不能确定通用更新周期。
+
+\newpage
+\section{讨论与结论}
+\subsection{越界频率和越界幅度可能反向变化}
+对每个窗口，分别统计 $e_{dt}>0$ 的天数、包含零值的日均越界和第 95 百分位。据表~\ref{tab:peaks} 及逐日记录，早高峰有 97 天从越界恢复达标，另有 16 天从达标变为越界，净减少 81 天，平均越界也降至原来的约四分之一。晚高峰虽少了 18 个越界日，但余下越界日的偏离更严重。若运营方尤其重视晚高峰，单凭月均分选图可能忽视少数负荷集中的日期。
+\tab{两张固定图在 304 个回放日的分时表现}{tab:peaks}{lrrrrrr}{
+& \multicolumn{2}{c}{越界天数} & \multicolumn{2}{c}{日均越界（点）} & \multicolumn{2}{c}{95 分位（点）}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+窗口 & 原库 & 扩库 & 原库 & 扩库 & 原库 & 扩库\\\midrule
+\WindowRows}
+\note{“点”即百分点。全天、早高峰、晚高峰分别统计，同一天可以在多个窗口越界。}
+
+\subsection{扩大邻域的作用与局限}
+在查看主实验结果后，我们补做两项检验。首先，允许每步最多改三个区，仍从同一张 2025 年原库图出发。算法用两步到达与两区联调相同的分区，终点半径三以内的 4,163 个可行邻居均不能继续降低训练目标。其次，改用 2024 年训练、2025 年回放，单区搜索与双区搜索得到相同边界，回放得分均为 0.73596。这说明双区调整是否有额外收益取决于起点和需求分布。两项补充分析均为事后检查。
+
+\subsection{结论}
+在本文设定下，单区搜索可能因某一步加重负载偏差而停在较差的分区。允许两个区共同换组，使相反方向的负载变化互相抵消，所得边界在随后十个月保持了综合得分优势。若以平均负担为主要目标，建议先采用联调后的固定图，并单独监测晚高峰的高分位越界。
+
+四支团队和换组费用都是模型假设。载客秒数不含候客与空驶，跨组行程也不一定需要实际交接。要估算节省的工时或车辆成本，还需司机供给、空驶轨迹和真实交接记录。后续可对晚高峰越界的高分位加约束，再取新的月份检验。
+
+\begingroup
+\renewcommand{\refname}{参考文献}
+\ctexset{section={format=\sffamily\bfseries\color{ink}\fontsize{13bp}{18bp}\selectfont,beforeskip=5pt,afterskip=2pt}}
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\bibitem{tlc} New York City Taxi and Limousine Commission. \href{https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page}{TLC Trip Record Data: Yellow Taxi Trip Records and Taxi Zone Shapefile} [DS/OL]. [2026-12-25].
+\bibitem{dict} New York City Taxi and Limousine Commission. \href{https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf}{Data Dictionary: Yellow Taxi Trip Records} [EB/OL]. [2026-12-25].
+\bibitem{luxburg} von Luxburg U. \href{https://doi.org/10.1007/s11222-007-9033-z}{A tutorial on spectral clustering} [J]. Statistics and Computing, 2007, 17(4): 395--416.
+\bibitem{kl} Kernighan B W, Lin S. \href{https://doi.org/10.1002/j.1538-7305.1970.tb01770.x}{An efficient heuristic procedure for partitioning graphs} [J]. The Bell System Technical Journal, 1970, 49(2): 291--307.
+\end{thebibliography}
+\endgroup
+
+\newpage
+\appendix
+\ctexset{section={name={附录\ ,},number=\Alph{section}}}
+\fancyhead[R]{\small\color{muted}附录\quad 实验材料与复现}
+\section{实验材料与复现步骤}
+\subsection{数据、程序与计算环境}
+\noindent 项目地址\quad \url{https://github.com/Convolution-von-Muenchen/-}
+
+代码与数据按仓库根目录组织。原始来源为文献~\cite{tlc,dict}。仓库提供求解实际使用的日级聚合数据、地理区界、逐月来源地址与校验值。行程级原文件可按清单从 TLC 获取。处理时按原字段的当地时间计算，未另行校正夏令时。
+
+\tab{复现材料所在位置}{tab:files}{ll}{
+内容 & 相对路径\\\midrule
+早期聚合矩阵与区界 & \texttt{data/}，其中 \texttt{taxi\_zones.zip} 为 TLC 区界\\
+后续日级矩阵 & \texttt{extensions/data/taxi.npz}、\texttt{taxi\_2026.npz}\\
+月度文件来源与校验值 & \texttt{data/sources.csv} 及 \texttt{extensions/data/} 下的两份清单\\
+北太天元求解程序 & \texttt{solver/partition\_manhattan.m}、\texttt{extensions/refine.m}\\
+原始输出与回放结果 & \texttt{results/solver/}、\texttt{results/exact.csv}、\texttt{extensions/results/}\\
+两区对调交互演示 & \texttt{extensions/exchange.html}（浏览器离线打开）\\}
+\subsection{复核已给出的数值}
+在 Python 3.12 独立环境中，从项目根目录依次运行以下命令。安装依赖后，此流程不需要联网。最后三项分别检查早期实验、扩展回放和论文表格。
+\begin{quote}\small\ttfamily
+python -m pip install -r requirements.txt\\
+python -m manhattan verify\\
+python -m extensions.verify\\
+python -m manhattan.paper -{}-check
+\end{quote}
+\noindent 通过标志依次为 \texttt{REPORT\_OK}、\texttt{EXTENSIONS\_OK} 和 \texttt{PAPER\_OK}。
+
+\subsection{用北太天元从头求解}
+在工作副本中打开北太天元 2025 社区版，将当前目录设为项目根目录。表~\ref{tab:run} 中“终端”指同一根目录下的命令行。第一步会改写求解记录。
+\tab{主实验运行顺序}{tab:run}{cll}{
+顺序 & 运行环境 & 命令\\\midrule
+1 & 北太天元 & \texttt{addpath('solver'); partition\_manhattan('all');}\\
+2 & 终端 & \texttt{python -m extensions.seeds}\\
+3 & 北太天元 & \texttt{addpath('extensions'); refine();}\\
+4 & 终端 & \texttt{python -m extensions.followup -{}-check-baltamatica}\\}
+第一步生成候选库并完成小图对照。第二步导出 2025 年训练矩阵。第三步逐轮枚举并计分。第四步用独立程序重算、核对分区和下降轨迹。若需重建其他对照或重新生成插图，详见 \texttt{docs/reproduce.md} 和 \texttt{extensions/REPRODUCE.md}。
+
+\newpage
+\fancyhead[R]{\small\color{muted}附录\quad 分工与工具使用说明}
+\section{成员分工与工具使用说明}
+\subsection{小组成员及具体分工}
+\begingroup
+\renewcommand{\arraystretch}{1.22}
+\noindent\begin{tabularx}{\linewidth}{@{}p{24mm}p{33mm}X@{}}
+\toprule
+姓名 & 学号 & 具体分工\\\midrule
+\nameA & \idA & \rule[-7mm]{0pt}{13mm}\taskA\\\midrule
+\nameB & \idB & \rule[-7mm]{0pt}{13mm}\taskB\\\midrule
+\nameC & \idC & \rule[-7mm]{0pt}{13mm}\taskC\\\midrule
+\nameD & \idD & \rule[-7mm]{0pt}{13mm}\taskD\\\bottomrule
+\end{tabularx}\par
+\endgroup
+
+\subsection{北太天元与其他工具的分工}
+\key{主要求解工具为北太天元。}原库构造中的对称特征值分解、排序切分、连通性检查和局部搜索均在北太天元中完成。小图实验由北太天元对全部可行分区计分并与启发式解比较。2025 年全图实验也由北太天元重新选择起点、枚举单区和双区移动并作出每轮接受或停止的决策。
+
+原始行程采用 Parquet 列式文件。为避免将数千万条明细直接读入矩阵环境，用 DuckDB 与 Python 按日聚合，并将求解所需的矩阵按固定列数写入文本文件。Python 还负责预先枚举小图可行覆盖、核验数值、逐月回放、补充的三区搜索和绘图。网页用 JavaScript 切换分区和权重。报告使用 \LaTeX{} 排版。
+
+\subsection{计算困难与软件建议}
+\key{批量计算的内存开销。}若把所有分区与日期、区对一次性展开，将重复存储相同流量。程序只保留 2,016 个无序区对的双向流量。对每批至多 256 张图建立跨组指示矩阵，乘以归一化的区对流量矩阵，一次得到该批各图逐日的跨组占比。
+
+\key{跨环境核验。}北太天元按列读写矩阵，外部文本按行组织，读入后需转置并校对区号次序。独立程序用组内流量反算跨组比例，用图遍历复核连通性。两套实现的四轮分区、可行邻居数与可改进邻居数均一致，得分绝对差低于 $10^{-11}$。本次命令行环境未识别 \texttt{version} 查询。建议提供可从脚本读取的版本信息，并在批量读写示例中明确矩阵维度和存储顺序。
+
+\subsection{人工智能工具的使用}
+使用 OpenAI 的 ChatGPT 与 Codex 辅助梳理模型、设计对照实验、编写与调试程序、检查结果、制作图表及起草和修改报告。文中数值来自公开数据的程序计算。小图穷举、跨软件复算和自动检查用于核对结果。权重、团队规模与业务假设的适用性仍须结合实际场景判断。
 \end{document}
