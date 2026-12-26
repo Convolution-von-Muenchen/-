@@ -1,0 +1,8 @@
+{
+  "name": "FastMatrixIO",
+  "version": "0.1.0",
+  "Bversion": ">=2026",
+  "abi_version": 2,
+  "description": "快速读取以空白或逗号分隔的实数矩阵，支持列数校验与多线程解析。",
+  "depends": []
+}

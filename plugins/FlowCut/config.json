@@ -1,0 +1,8 @@
+{
+  "name": "FlowCut",
+  "version": "0.3.1",
+  "Bversion": ">=2026",
+  "abi_version": 2,
+  "description": "METIS 图划分、多时段评分、图库批量筛选及带连通与负载约束的邻域搜索。",
+  "depends": []
+}

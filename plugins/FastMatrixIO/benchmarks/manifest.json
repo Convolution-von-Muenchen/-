@@ -1,0 +1,17 @@
+{
+  "data/adj.txt": "9f383099b61c52d2c25236ee1a456db61870ad8088df2954ac4b0e617d785c45",
+  "extensions/data/baltamatica_trace.txt": "2ba10357957c61d4bc7a4daeff0c774b4e44725ca7a894cbf5ae67cb6db836eb",
+  "extensions/data/baltamatica_neighborhood.txt": "0a5655d63e9633ba13e6fbe97d24e5151fc7bc609c5d14940402ff846adb1d47",
+  "tmp/mass.txt": "f7839eee259265b3245e78fa0cdff9b657fba4c92e10d649ff94b1208313c18b",
+  "tmp/duration.txt": "8ca69e6468465d910ac78791f7807b685ab19e89a28c744597192e2daaadc2b3",
+  "tmp/flows.txt": "c2e006e4d8f34aaac2a7e8227c8eba2ed50cb82e675e0702cc88e8a0828d7324",
+  "tmp/months.txt": "add3246a1d4c37d7c781eca4278a4c12a79da5401e497f0aa528d8e8369845e2",
+  "tmp/seeds.txt": "a566e312c66efcc7d29ce4de6badb5d72075004a5cd1e7b6b30081d54ee75d4c",
+  "plugins/FastMatrixIO/config.json": "9a5696a9a19e1e3e0a293256bf2e5740704b4d79f6fd254bb21f0f85413cbd37",
+  "plugins/FastMatrixIO/main.dll": "7572fb6c8534ade56545a0f9266747dc4b543d31a68baded451595d56fb64030",
+  "plugins/FlowCut/config.json": "38a139927f911bb2e7ebe29af0ea7709eeaf6549340437a68bb7c8badb4f8cd2",
+  "plugins/FlowCut/main.dll": "2c437e38dc4f7e5a86ba1e8f8b00e99a65dac46f54baf821d6cf24f839af49df",
+  "plugins/FlowCut/scripts/flowcut_district.m": "2cf6caf4d00683ff238c3f172d1f98971af2463b767554ffa58832986d5f5ffb",
+  "extensions/refine.m": "3dada11df37b36ccdb6004bfb2e28e3c4b6b677ba2d213505ee5ea92c58c135f",
+  "extensions/refine_flowcut.m": "bd30cc8b3dceaacd78ebe5031a3261fbd79c7543e11df931794b88f64967e374"
+}
