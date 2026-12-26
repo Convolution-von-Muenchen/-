@@ -9,7 +9,6 @@
 | `experiments/taxi/` | 组员原始作品，由[原仓库的压缩包](https://github.com/Convolution-von-Muenchen/-/blob/bc37ff75be84263f796b3a09f1c793a5ff1880bb/taxi.zip)展开。保留原作者权利和[原数据说明](experiments/taxi/sources.txt)，本次整理未为该部分新增许可。 |
 | `reports/`、研究图表、论文、结果表、求解记录 | 供核验和引用。请标注项目及提交号，原有作者权利及数据来源条款分别保留。 |
 | 出租车及区划 | [纽约市 TLC 数据页](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page)和[黄色出租车数据字典](https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf)。仓库提供汇总矩阵、派生统计以及 [TLC 原始区界包](https://d37ci6vzurychx.cloudfront.net/misc/taxi_zones.zip)。使用者应遵循来源所列条件。TLC 未对本项目提供背书。 |
-[TLC 原始区界包](https://d37ci6vzurychx.cloudfront.net/misc/taxi_zones.zip)。使用者应遵循来源所列条件。TLC 未对本项目提供背书。 |
 | 校园数据及其改编 | [SocioPatterns 高中接触与友谊网络](https://sociopatterns.org/datasets/high-school-contact-and-friendship-networks/)，引用 R. Mastrandrea, J. Fournet, A. Barrat (2015), [PLOS ONE 10(9), e0136497](https://doi.org/10.1371/journal.pone.0136497)。对接触、友谊与班级数据做了图构造、聚合及统计绘图，相关改编部分遵循 [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)，保留署名、非商业和相同方式共享条件。 |
 | 机构邮件与维基投票 | Stanford SNAP 的 [email-Eu-core](https://snap.stanford.edu/data/email-Eu-core.html) 和 [Wiki-RfA](https://snap.stanford.edu/data/wiki-RfA.html)。请按各来源要求引用原研究。仅分发汇总统计和重建程序。 |
 | 共享单车 | [Citi Bike System Data](https://citibikenyc.com/system-data) 的 JC 月文件，见[数据使用条款](https://citibikenyc.com/data-sharing-policy)。仅发布独立研究的汇总结果、分析程序与来源链接。逐笔行程和站点级流量表由复现者从原始来源在本地生成。项目与运营方无隶属或背书关系。 |
