@@ -1,0 +1,55 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,12pt,fontset=windows,scheme=plain]{ctexart}
+\usepackage[left=23mm,right=23mm,top=23mm,bottom=22mm,headheight=26pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fontspec,caption}
+\usepackage{hyperref}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\setmonofont{lmmono10-regular.otf}[Scale=0.99,Ligatures=NoCommon]
+\definecolor{ink}{HTML}{152F40}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{muted}{HTML}{415A69}
+\definecolor{pale}{HTML}{B8CACD}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdftitle={北太天元双插件的开发与性能分析},
+ pdfsubject={数值方法课程期末报告},pdfauthor={},
+ pdfkeywords={北太天元，FlowCut，FastMatrixIO，图划分，分阶段计时}}
+\ctexset{section={indent=-23.5pt,format=\sffamily\bfseries\color{ink}\fontsize{16bp}{22bp}\selectfont,
+ number=\arabic{section},name={,},aftername=\quad,beforeskip=9pt,afterskip=4pt},
+ subsection={format=\sffamily\bfseries\color{teal}\fontsize{12.4bp}{18bp}\selectfont,
+ beforeskip=7pt,afterskip=2pt,aftername=\quad}}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\captionsetup{hypcap=false,font=small,labelfont=bf,labelsep=quad,skip=4pt}
+\makeatletter
+\def\ps@flowcut{%
+  \def\@oddhead{\vbox{\hbox to\textwidth{{\sffamily\small\color{teal}数值方法课程期末报告}\hfil{\small\color{muted}曼哈顿出租车运营分区}}\vskip 13pt\hbox{\color{pale}\rule{\textwidth}{.55pt}}}}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\hfil{\small\color{muted}\thepage}\hfil}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{flowcut}
+\renewcommand{\normalsize}{\fontsize{12bp}{18bp}\selectfont
+ \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+ \setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}}
+\renewcommand{\small}{\fontsize{10.5bp}{15.5bp}\selectfont}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\newcommand{\key}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\note}[1]{\par{\small\color{muted}\noindent #1\par}}
+\newcommand{\tab}[4]{\par\begingroup\small
+ \captionof{table}{#1}\label{#2}\renewcommand{\arraystretch}{1.11}
+ \noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#3@{}}\toprule
+ #4\bottomrule\end{tabular*}\par\endgroup}
+\begin{document}
+\normalsize
+\setcounter{section}{5}
+\setcounter{table}{5}
+\setcounter{equation}{6}
+\par
+\setcounter{page}{6}
+\input{FastMatrixIO-section.tex}
+\end{document}
