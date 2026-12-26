@@ -2,6 +2,8 @@
 
 [MIT 许可证](LICENSE)适用于本次新增的原创程序代码，即 `solver/`、`manhattan/`、`tests/`、`.github/workflows/`、`demo/template.html` 的程序部分，以及 `extensions/`、`experiments/review/` 和 `experiments/study/` 中新增的 Python、北太天元与演示程序。网页中嵌入的数据与代码分开处理。许可证标准文本见 [Open Source Initiative](https://opensource.org/license/mit)。
 
+[FlowCut](plugins/FlowCut/README.md) 的原创接口、分区评分和搜索代码及 [北太天元调用脚本](extensions/refine_flowcut.m) 同样采用本仓库 MIT 许可。构建时使用 [METIS 5.2.1](https://github.com/KarypisLab/METIS/tree/v5.2.1) 和 [GKlib 804361c](https://github.com/KarypisLab/GKlib/tree/804361cce8dbf2459863d329498dbe0f2d34d68e)。两者按 Apache 2.0 授权，随二进制保留[许可与第三方声明](plugins/FlowCut/licenses/)，包括随机数生成器声明。部分接口参考 [dgleich/metismex](https://github.com/dgleich/metismex) 的调用约定。北太天元及 SDK 由使用者自行安装。
+
 以下材料不纳入这份 MIT 授权。
 
 | 材料 | 来源和使用说明 |
