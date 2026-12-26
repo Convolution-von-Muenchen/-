@@ -19,6 +19,8 @@
 
 [阅读扩展研究](extensions/README.md) · [下载离线两区对调实验](https://github.com/Convolution-von-Muenchen/-/raw/refs/heads/main/extensions/exchange.html) · [重建与复核](extensions/REPRODUCE.md)
 
+在 Windows 上使用北太天元 2026 的读者，也可以用 [FlowCut 插件](plugins/FlowCut/README.md)复算两区联调。插件输出每轮地图和表 4 的分距离统计，便于与原脚本逐项核对。
+
 扩展研究还用共享单车检验了减少跨组骑行能否减少车辆调拨，并用校园接触网络检验了矩阵指数的截断误差。这两项补充实验由扩展研究单独记录。
 
 ## 原研究发现
@@ -80,6 +82,7 @@ partition_manhattan('all');
 | [data/](data/) · [results/](results/) | 聚合输入、求解快照、14 张结果表和选图记录 |
 | [reports/](reports/) · [demo/](demo/) | 六页正文、两页附录、排版源文件和单文件地图 |
 | [extensions/](extensions/) | 2024—2026 年出租车与单车回放、校园预测、两区交换演示及复现程序 |
+| [plugins/FlowCut/](plugins/FlowCut/) | 可选的北太天元插件源码、构建说明、正确性测试和计时记录 |
 | [experiments/](experiments/) | 组员原始六种搜索算法、全市地理实验、第一版连通分区及社交网络研究 |
 | [tests/](tests/) · [贡献指南](CONTRIBUTING.md) | 自动测试、复核流程和贡献要求 |
 
