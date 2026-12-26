@@ -47,7 +47,9 @@ addpath('extensions');
 refine();
 ```
 
-看到 `REFINE_OK` 后，回到命令行继续。
+在 Windows x64 上使用北太天元 2026 Update 1 时，可选用 [FlowCut 插件](../plugins/FlowCut/README.md)代替上面的 `refine()`。加载插件、添加 `extensions` 路径后执行 `refine_flowcut(true)`，生成同名的两张核对表。若要保留原脚本输出，先用 `refine_flowcut()` 写入独立文件。
+
+看到 `REFINE_OK` 或 `REFINE_FLOWCUT_OK` 后，确认已生成 `tmp/bt_trace.txt` 和 `tmp/bt_neighborhood.txt`，回到命令行继续。
 
 ```sh
 python -m extensions.followup --check-baltamatica
