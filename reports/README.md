@@ -4,7 +4,7 @@
 
 正文六页，含双插件实验。附录 A 对比分时表现和补充实验，并列出参考文献。附录 B 说明输入、环境和运行顺序。附录 C 介绍分工及软件与 AI 工具的使用。报告聚焦出租车分区。[完整扩展研究](../extensions/README.md)另含单车库存、校园网络和更多敏感性分析。
 
-[独立复现记录](../docs/verification.md)
+[观看演示视频](../presentation/README.md) · [独立复现记录](../docs/verification.md)
 
 ## 阅读与核验
 

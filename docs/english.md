@@ -8,7 +8,7 @@ The graph contains 64 taxi zones and 138 shared borders. The Baltamatica solver 
 
 ## Final report and follow-up experiments
 
-The [final report](../reports/research.pdf) uses the early candidate library and small-graph benchmarks, fits the boundaries in 2025 and evaluates them on the first ten months of 2026. The six-page main text includes the FlowCut and FastMatrixIO benchmarks. Three appendices cover supplementary checks and references, reproduction, and project roles and tools. The public edition omits personal identifiers. See the [verification record](verification.md).
+The [final report](../reports/research.pdf) uses the early candidate library and small-graph benchmarks, fits the boundaries in 2025 and evaluates them on the first ten months of 2026. The six-page main text includes the FlowCut and FastMatrixIO benchmarks. Three appendices cover supplementary checks and references, reproduction, and project roles and tools. The public edition omits personal identifiers. See the [narrated demonstration](../presentation/README.md) and [verification record](verification.md).
 
 The [research supplement in Chinese](../extensions/README.md) adds 109,227,109 eligible yellow taxi trips from January 2024 through October 2026. With 2025 training data, no single feasible move improved the best archived map. Exchanging two zones did. After three iterations, the new fixed map beat the archived fixed map in each of ten 2026 replay months on the composite score. Mean excess during the evening peak increased even though the number of violations fell. Try the [offline exchange demo](../extensions/exchange.html) or run `python -m extensions.verify` after installation.
 

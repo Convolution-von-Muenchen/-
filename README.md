@@ -3,7 +3,7 @@
 **Manhattan Graph Partitioning** · 以地理连通为硬约束，比较跨区行程与分时工作负担。
 
 [![Verify research](https://github.com/Convolution-von-Muenchen/-/actions/workflows/verify.yml/badge.svg)](https://github.com/Convolution-von-Muenchen/-/actions/workflows/verify.yml)
-[期末报告 PDF](reports/research.pdf) · [独立核验记录](docs/verification.md) · [排版源文件与署名说明](reports/README.md) · [下载两区对调演示](https://github.com/Convolution-von-Muenchen/-/raw/refs/heads/main/extensions/exchange.html) · [复现实验](docs/reproduce.md) · [方法与指标](docs/methods.md) · [English](docs/english.md)
+[期末报告 PDF](reports/research.pdf) · [展示视频与字幕](presentation/README.md) · [独立核验记录](docs/verification.md) · [排版源文件与署名说明](reports/README.md) · [下载两区对调演示](https://github.com/Convolution-von-Muenchen/-/raw/refs/heads/main/extensions/exchange.html) · [复现实验](docs/reproduce.md) · [方法与指标](docs/methods.md) · [English](docs/english.md)
 
 假设四支团队分别监测曼哈顿的出租车需求。每组负责一片相连的区域，理想情况下承担约四分之一的工作。**当移动任何一个区都会使得分变差时，同时调整两个区能否找到更好的边界？**
 
@@ -82,6 +82,7 @@ partition_manhattan('all');
 | [data/](data/) · [results/](results/) | 聚合输入、求解快照、14 张结果表和选图记录 |
 | [reports/](reports/) · [demo/](demo/) | 六页正文、三页附录、排版源文件和单文件地图 |
 | [extensions/](extensions/) | 2024—2026 年出租车与单车回放、校园预测、两区交换演示及复现程序 |
+| [presentation/](presentation/) | 中文讲解视频、章节索引和逐句字幕 |
 | [FlowCut](plugins/FlowCut/) · [FastMatrixIO](plugins/FastMatrixIO/) | 可选的北太天元插件源码、构建说明、正确性测试和计时记录 |
 | [experiments/](experiments/) | 组员原始六种搜索算法、全市地理实验、第一版连通分区及社交网络研究 |
 | [tests/](tests/) · [贡献指南](CONTRIBUTING.md) | 自动测试、复核流程和贡献要求 |
