@@ -3,6 +3,8 @@
 *.npz binary
 *.png binary
 *.pdf binary
+*.mp4 binary
+*.srt text eol=lf
 *.zip binary
 *.csv text eol=lf
 *.txt text eol=lf

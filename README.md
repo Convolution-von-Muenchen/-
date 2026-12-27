@@ -3,7 +3,7 @@
 **Manhattan Graph Partitioning** · 以地理连通为硬约束，比较跨区行程与分时工作负担。
 
 [![Verify research](https://github.com/Convolution-von-Muenchen/-/actions/workflows/verify.yml/badge.svg)](https://github.com/Convolution-von-Muenchen/-/actions/workflows/verify.yml)
-[期末报告 PDF](reports/research.pdf) · [排版源文件与署名说明](reports/README.md) · [下载两区对调演示](https://github.com/Convolution-von-Muenchen/-/raw/refs/heads/main/extensions/exchange.html) · [复现实验](docs/reproduce.md) · [方法与指标](docs/methods.md) · [English](docs/english.md)
+[期末报告 PDF](reports/research.pdf) · [独立核验记录](docs/verification.md) · [排版源文件与署名说明](reports/README.md) · [下载两区对调演示](https://github.com/Convolution-von-Muenchen/-/raw/refs/heads/main/extensions/exchange.html) · [复现实验](docs/reproduce.md) · [方法与指标](docs/methods.md) · [English](docs/english.md)
 
 假设四支团队分别监测曼哈顿的出租车需求。每组负责一片相连的区域，理想情况下承担约四分之一的工作。**当移动任何一个区都会使得分变差时，同时调整两个区能否找到更好的边界？**
 
@@ -19,7 +19,7 @@
 
 [阅读扩展研究](extensions/README.md) · [下载离线两区对调实验](https://github.com/Convolution-von-Muenchen/-/raw/refs/heads/main/extensions/exchange.html) · [重建与复核](extensions/REPRODUCE.md)
 
-在 Windows 上使用北太天元 2026 的读者，也可以用 [FlowCut 插件](plugins/FlowCut/README.md)复算两区联调。插件输出每轮地图和表 4 的分距离统计，便于与原脚本逐项核对。
+在 Windows x64、北太天元 2026 Update 1 上，[FlowCut](plugins/FlowCut/README.md) 复用分区统计量，[FastMatrixIO](plugins/FastMatrixIO/README.md) 并行读取文本矩阵。六组同机配对测试中，2025 年固定分区的平均求解时间由 15.1098 秒降至 0.2877 秒，四轮分组一致。该计时从读取矩阵到写出结果，不含软件启动、数据导出和次年回放。[查看计时原始记录和核验范围](plugins/FastMatrixIO/benchmarks/README.md)。
 
 扩展研究还用共享单车检验了减少跨组骑行能否减少车辆调拨，并用校园接触网络检验了矩阵指数的截断误差。这两项补充实验由扩展研究单独记录。
 
@@ -80,9 +80,9 @@ partition_manhattan('all');
 | --- | --- |
 | [solver/](solver/) · [manhattan/](manhattan/) | 北太天元数值求解，Python 数据处理、独立核验及图表 |
 | [data/](data/) · [results/](results/) | 聚合输入、求解快照、14 张结果表和选图记录 |
-| [reports/](reports/) · [demo/](demo/) | 六页正文、两页附录、排版源文件和单文件地图 |
+| [reports/](reports/) · [demo/](demo/) | 六页正文、三页附录、排版源文件和单文件地图 |
 | [extensions/](extensions/) | 2024—2026 年出租车与单车回放、校园预测、两区交换演示及复现程序 |
-| [plugins/FlowCut/](plugins/FlowCut/) | 可选的北太天元插件源码、构建说明、正确性测试和计时记录 |
+| [FlowCut](plugins/FlowCut/) · [FastMatrixIO](plugins/FastMatrixIO/) | 可选的北太天元插件源码、构建说明、正确性测试和计时记录 |
 | [experiments/](experiments/) | 组员原始六种搜索算法、全市地理实验、第一版连通分区及社交网络研究 |
 | [tests/](tests/) · [贡献指南](CONTRIBUTING.md) | 自动测试、复核流程和贡献要求 |
 

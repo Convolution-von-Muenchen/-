@@ -1,0 +1,72 @@
+【01solve】
+case 1 candidates 15 exact 47
+case 2 candidates 10 exact 46
+case 3 candidates 8 exact 69
+case 4 candidates 9 exact 141
+case 5 candidates 19 exact 94
+case 6 candidates 14 exact 110
+case 7 candidates 24 exact 120
+case 8 candidates 8 exact 122
+case 9 candidates 50 exact 289
+case 10 candidates 9 exact 258
+case 11 candidates 65 exact 291
+case 12 candidates 24 exact 332
+SOLVE_OK
+
+【03refine】
+Iteration 1: 525 options, J 0.743057373
+Iteration 2: 496 options, J 0.730595012
+Iteration 3: 458 options, J 0.729978906
+Iteration 4: 438 options, J 0.728229035
+REFINE_OK
+
+【04followup】
+Matched every Baltamatica iteration.
+Refinement  iteration  feasible        J next_changes
+         1       525 0.743057      161 236
+         2       496 0.730595       75 233
+         3       458 0.729979          158
+         4       438 0.728229
+library  mode
+archive  fixed    32215351  0.613193  0.013769        0  0.755408
+         rolling  32215351  0.594971  0.018176        8  0.747573
+expanded fixed    32215351  0.607273  0.008283        0  0.728982
+         rolling  32215351  0.606984  0.008710       13  0.730792
+
+【05tests】
+----------------------------------------------------------------------
+Ran 18 tests in 0.870s
+
+OK
+
+【06verify】
+Verified 64 zones and 2016 possible borders
+DIAGNOSTICS_OK
+Matched 14 tables and selection decisions.
+REPORT_OK
+
+【07extended】
+     2025       0      0        0 0.743057      10 0.613193 0.633849 0.181159 0.013769 0.755408
+     2025       1      0        0 0.743057      10 0.613193 0.633849 0.181159 0.013769 0.755408
+     2025       2      3        5 0.728229      10 0.607273 0.627078 0.173913 0.008283 0.728982
+     2025       3      2        5 0.728229      10 0.607273 0.627078 0.173913 0.008283 0.728982
+EXTENSIONS_OK
+
+【08paper】
+PAPER_OK
+
+【09plugin】
+read_s         3.910028   3.941212   0.021432  183.89x  182.44x
+prepare_s      0.007887   0.007663   0.014531    0.53x    0.54x
+select_s       8.679549   0.102216   0.168407    0.61x   51.54x
+search_s       2.497290   0.053591   0.067105    0.80x   37.21x
+output_s       0.015057   0.014102   0.016250    0.87x    0.93x
+core_s        11.176839   0.155808   0.235512    0.66x   47.46x
+total_s       15.109812   4.118784   0.287725   14.32x   52.51x
+adj_s          0.013721   0.014564   0.000952   15.29x   14.41x
+mass_s         0.001788   0.001731   0.000801    2.16x    2.23x
+duration_s     0.153191   0.160966   0.002240   71.85x   68.38x
+flows_s        1.348683   1.358721   0.006544  207.64x  206.11x
+months_s       0.002284   0.002453   0.001210    2.03x    1.89x
+seeds_s        2.390360   2.402776   0.009685  248.10x  246.82x
+Max discrepancy vs original 3.33066907387547e-16

@@ -1,6 +1,5 @@
 % !TeX program = xelatex
-% Public, anonymous build: xelatex -jobname=research study.tex (run twice).
-% For a private submission use signed.tex and the untracked members.tex.
+% 公开版编译 study.tex。仅 signed.tex 读取本地 members.tex。
 \documentclass[UTF8,a4paper,12pt,fontset=windows,scheme=plain]{ctexart}
 \usepackage[left=23mm,right=23mm,top=23mm,bottom=22mm,headheight=26pt,headsep=7mm,footskip=12mm]{geometry}
 \usepackage{amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,fancyhdr,fontspec,caption}
@@ -26,7 +25,7 @@
 \captionsetup{hypcap=false,font=small,labelfont=bf,labelsep=quad,skip=4pt}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\sffamily\small\color{teal}数值方法课程期末报告}
+\fancyhead[L]{\sffamily\small\color{teal}数值方法课程期末报告\quad 第 7 组}
 \fancyhead[R]{\small\color{muted}曼哈顿出租车运营分区}
 \fancyfoot[C]{\small\color{muted}\thepage}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{pale}\leaders\hrule height .55pt\hfill}}
@@ -51,7 +50,10 @@
 \newcommand{\nameA}{}\newcommand{\nameB}{}\newcommand{\nameC}{}\newcommand{\nameD}{}
 \newcommand{\idA}{}\newcommand{\idB}{}\newcommand{\idC}{}\newcommand{\idD}{}
 \newcommand{\taskA}{}\newcommand{\taskB}{}\newcommand{\taskC}{}\newcommand{\taskD}{}
-\ifdefined\privatecopy\input{members.tex}\fi
+\ifdefined\privatecopy
+  \input{members.tex}
+  \providecommand{\teamcount}{4}
+\fi
 \input{tables.tex}
 \begin{document}
 \normalsize
@@ -60,11 +62,16 @@
 {\sffamily\bfseries\color{ink}\fontsize{20bp}{27bp}\selectfont
 时变需求下曼哈顿出租车运营分区的\\[2pt]连通划分与负载均衡\par}
 \vspace{5pt}
+\ifdefined\privatecopy
 {\small\person{\nameA}{\idA}\hfill\person{\nameB}{\idB}\par
-\person{\nameC}{\idC}\hfill\person{\nameD}{\idD}\par}}
+\ifnum\teamcount>2 \person{\nameC}{\idC}\hfill\ifnum\teamcount>3 \person{\nameD}{\idD}\fi\par\fi}
+\else
+{\small\color{muted}北京大学\quad 数值方法\quad 2026 年秋季学期\quad 第 7 组\par}
+\fi
+}
 \vspace{7pt}
 {\small\noindent\key{摘　要}\quad
-针对四支团队分片监测出租车需求的情境，本文研究地理连通约束下的跨组行程与分时载客负担。采用谱排序和地理投影生成可行分区，再用北太天元比较单区移动与两区联合调整。以 2025 年数据选图时，全部 32 种可行单区移动均使目标值上升，而 493 种双区调整中恰有一种能使其下降。经过三步搜索，共有五个原始区换组。2026 年前十个月的回放显示，新固定图的月均综合得分从 0.75541 降至 0.72898，平均时长越界从 1.38 降至 0.83 个百分点。早高峰改善最明显，晚高峰的平均越界却由 0.24 增至 0.37 个百分点。\par
+针对四支团队分片监测出租车需求的情境，本文研究地理连通约束下的跨组行程与分时载客负担。采用谱排序和地理投影生成可行分区，再用北太天元比较单区移动与两区联合调整。以 2025 年数据选图时，全部 32 种可行单区移动均使目标值上升，而 493 种双区调整中恰有一种能使其下降。经过三步搜索，共有五个原始区换组。2026 年前十个月的回放显示，新固定图的月均综合得分从 0.75541 降至 0.72898，平均时长越界从 1.38 降至 0.83 个百分点。早高峰改善最明显，晚高峰的平均越界却由 0.24 增至 0.37 个百分点。在同机配对测试中，两款北太天元插件将年度选图与搜索的平均用时从 15.11 秒缩短至 0.29 秒，分区结果一致。\par
 \noindent\key{关键词}\quad 连通图划分\quad 谱排序\quad 邻域搜索\quad 载客时长\quad 时间外检验\par}
 
 \section{问题背景}
@@ -182,7 +189,19 @@
 在原库内，滚动更新比固定分区得分更低，日均跨组占比也最低。扩库后，滚动方案共调整 13 区次，计费前月均 $J$ 为 0.72978，已略高于固定图的 0.72898。对这段样本而言，改进初始边界比继续逐月调整更有价值。两者分差很小，尚不能确定通用更新周期。
 
 \newpage
-\section{讨论与结论}
+\begingroup
+\fontsize{11.35bp}{16.3bp}\selectfont
+\input{plugins/FastMatrixIO-section.tex}
+
+\section{结论}
+在本文设定下，单区移动可能因加重负载偏差而无法降分。两区联调能使负载变化相互抵消，得到的固定图在次年十个月中每月得分更低。若以平均负担为主，建议采用联调后的固定图，同时单独监测晚高峰的高分位越界。越界频率、邻域检验与适用范围见附录~\ref{app:limits}。\par\endgroup
+
+\newpage
+\appendix
+\ctexset{section={name={附录\ ,},number=\Alph{section}}}
+\fancyhead[R]{\small\color{muted}附录\quad 分时表现与补充检验}
+\section{分时表现、补充检验与适用范围}\label{app:limits}
+
 \subsection{越界频率和越界幅度可能反向变化}
 对每个窗口，分别统计 $e_{dt}>0$ 的天数、包含零值的日均越界和第 95 百分位。据表~\ref{tab:peaks} 及逐日记录，早高峰有 97 天从越界恢复达标，另有 16 天从达标变为越界，净减少 81 天，平均越界也降至原来的约四分之一。晚高峰虽少了 18 个越界日，但余下越界日的偏离更严重。若运营方尤其重视晚高峰，单凭月均分选图可能忽视少数负荷集中的日期。
 \tab{两张固定图在 304 个回放日的分时表现}{tab:peaks}{lrrrrrr}{
@@ -195,9 +214,7 @@
 \subsection{扩大邻域的作用与局限}
 在查看主实验结果后，我们补做两项检验。首先，允许每步最多改三个区，仍从同一张 2025 年原库图出发。算法用两步到达与两区联调相同的分区，终点半径三以内的 4,163 个可行邻居均不能继续降低训练目标。其次，改用 2024 年训练、2025 年回放，单区搜索与双区搜索得到相同边界，回放得分均为 0.73596。这说明双区调整是否有额外收益取决于起点和需求分布。两项补充分析均为事后检查。
 
-\subsection{结论}
-在本文设定下，单区搜索可能因某一步加重负载偏差而停在较差的分区。允许两个区共同换组，使相反方向的负载变化互相抵消，所得边界在随后十个月保持了综合得分优势。若以平均负担为主要目标，建议先采用联调后的固定图，并单独监测晚高峰的高分位越界。
-
+\subsection{模型的适用范围}
 四支团队和换组费用都是模型假设。载客秒数不含候客与空驶，跨组行程也不一定需要实际交接。要估算节省的工时或车辆成本，还需司机供给、空驶轨迹和真实交接记录。后续可对晚高峰越界的高分位加约束，再取新的月份检验。
 
 \begingroup
@@ -214,14 +231,16 @@
 \endgroup
 
 \newpage
-\appendix
-\ctexset{section={name={附录\ ,},number=\Alph{section}}}
+
 \fancyhead[R]{\small\color{muted}附录\quad 实验材料与复现}
 \section{实验材料与复现步骤}
+\begingroup\fontsize{11bp}{15.7bp}\selectfont
+\setlength{\parskip}{1pt}
+\ctexset{subsection={beforeskip=4pt,afterskip=1pt}}
 \subsection{数据、程序与计算环境}
 \noindent 项目地址\quad \url{https://github.com/Convolution-von-Muenchen/-}
 
-代码与数据按仓库根目录组织。原始来源为文献~\cite{tlc,dict}。仓库提供求解实际使用的日级聚合数据、地理区界、逐月来源地址与校验值。行程级原文件可按清单从 TLC 获取。处理时按原字段的当地时间计算，未另行校正夏令时。
+下文的相对路径均以仓库根目录为起点。原始来源为文献~\cite{tlc,dict}。仓库提供求解实际使用的日级聚合数据、地理区界、逐月来源地址与校验值。行程级原文件可按清单从 TLC 获取。处理时按原字段的当地时间计算，未另行校正夏令时。
 
 \tab{复现材料所在位置}{tab:files}{ll}{
 内容 & 相对路径\\\midrule
@@ -230,15 +249,16 @@
 月度文件来源与校验值 & \texttt{data/sources.csv} 及 \texttt{extensions/data/} 下的两份清单\\
 北太天元求解程序 & \texttt{solver/partition\_manhattan.m}、\texttt{extensions/refine.m}\\
 原始输出与回放结果 & \texttt{results/solver/}、\texttt{results/exact.csv}、\texttt{extensions/results/}\\
+双插件与实测记录 & \texttt{plugins/FlowCut/}、\texttt{plugins/FastMatrixIO/benchmarks/}\\
 两区对调交互演示 & \texttt{extensions/exchange.html}（浏览器离线打开）\\}
 \subsection{复核已给出的数值}
-在 Python 3.12 独立环境中，从项目根目录依次运行以下命令。安装依赖后，此流程不需要联网。最后三项分别检查早期实验、扩展回放和论文表格。
-\begin{quote}\small\ttfamily
+在 Python 3.12 独立环境中进入项目根目录。安装依赖后可离线复核。
+\par\begingroup\fontsize{10bp}{13.8bp}\selectfont\ttfamily\noindent
 python -m pip install -r requirements.txt\\
 python -m manhattan verify\\
 python -m extensions.verify\\
 python -m manhattan.paper -{}-check
-\end{quote}
+\par\endgroup
 \noindent 通过标志依次为 \texttt{REPORT\_OK}、\texttt{EXTENSIONS\_OK} 和 \texttt{PAPER\_OK}。
 
 \subsection{用北太天元从头求解}
@@ -249,28 +269,51 @@ python -m manhattan.paper -{}-check
 2 & 终端 & \texttt{python -m extensions.seeds}\\
 3 & 北太天元 & \texttt{addpath('extensions'); refine();}\\
 4 & 终端 & \texttt{python -m extensions.followup -{}-check-baltamatica}\\}
-第一步生成候选库并完成小图对照。第二步导出 2025 年训练矩阵。第三步逐轮枚举并计分。第四步用独立程序重算、核对分区和下降轨迹。若需重建其他对照或重新生成插图，详见 \texttt{docs/reproduce.md} 和 \texttt{extensions/REPRODUCE.md}。
+重建及核验详见 \texttt{docs/reproduce.md} 和 \texttt{extensions/REPRODUCE.md}。
+
+\subsection{复算双插件计时}
+使用表~\ref{tab:fastio-time} 的原始记录时，从项目根目录运行以下命令，检查六组测试的顺序、误差与阶段耗时，并生成 \texttt{summary.csv}。
+\par\begingroup\fontsize{10bp}{13.8bp}\selectfont\ttfamily\noindent
+cd plugins/FastMatrixIO\\
+python tests/analyze.py benchmarks/times.csv
+\par\endgroup
+\noindent 主实验无需插件。实测须使用 Windows x64 版北太天元 2026 Update 1，加载插件后按插件目录的 \texttt{README.md} 运行测试。\par\endgroup
 
 \newpage
 \fancyhead[R]{\small\color{muted}附录\quad 分工与工具使用说明}
 \section{成员分工与工具使用说明}
+\fontsize{11.5bp}{16.9bp}\selectfont
+\ifdefined\privatecopy
 \subsection{小组成员及具体分工}
 \begingroup
-\renewcommand{\arraystretch}{1.22}
+\renewcommand{\arraystretch}{1.13}
 \noindent\begin{tabularx}{\linewidth}{@{}p{24mm}p{33mm}X@{}}
 \toprule
 姓名 & 学号 & 具体分工\\\midrule
-\nameA & \idA & \rule[-7mm]{0pt}{13mm}\taskA\\\midrule
-\nameB & \idB & \rule[-7mm]{0pt}{13mm}\taskB\\\midrule
-\nameC & \idC & \rule[-7mm]{0pt}{13mm}\taskC\\\midrule
-\nameD & \idD & \rule[-7mm]{0pt}{13mm}\taskD\\\bottomrule
+\nameA & \idA & \taskA\\[4pt]\midrule
+\nameB & \idB & \rule[-5mm]{0pt}{10mm}\taskB\\
+\ifnum\teamcount>2 \midrule
+\nameC & \idC & \rule[-5mm]{0pt}{10mm}\taskC\\
+\fi
+\ifnum\teamcount>3 \midrule
+\nameD & \idD & \rule[-5mm]{0pt}{10mm}\taskD\\
+\fi
+\bottomrule
 \end{tabularx}\par
 \endgroup
 
+\else
+\subsection{项目分工与研究沿革}
+\key{初始方案。}项目从按行程联系划分运营区域出发，对比贪心、模拟退火和成对交换等搜索方法。初期实验表明，仅在评分中加入地理惩罚，仍可能出现组内不连通的区域。本文据此将地理连通设为硬约束。
+
+\key{数值实验与展示。}主实验涵盖行程数据聚合、连通分区建模、北太天元求解、两区联调、小图穷举对照和跨年回放。独立实现用于复核数值，并据此生成报告图表、交互演示和讲解视频。
+
+\key{插件开发。}FlowCut 复用组内统计量并增量更新评分，FastMatrixIO 加速文本矩阵读取。两者均保留独立的实现、使用示例与测试。分阶段计时及一致性比较见第 6 节。
+\fi
 \subsection{北太天元与其他工具的分工}
 \key{主要求解工具为北太天元。}原库构造中的对称特征值分解、排序切分、连通性检查和局部搜索均在北太天元中完成。小图实验由北太天元对全部可行分区计分并与启发式解比较。2025 年全图实验也由北太天元重新选择起点、枚举单区和双区移动并作出每轮接受或停止的决策。
 
-原始行程采用 Parquet 列式文件。为避免将数千万条明细直接读入矩阵环境，用 DuckDB 与 Python 按日聚合，并将求解所需的矩阵按固定列数写入文本文件。Python 还负责预先枚举小图可行覆盖、核验数值、逐月回放、补充的三区搜索和绘图。网页用 JavaScript 切换分区和权重。报告使用 \LaTeX{} 排版。
+原始行程采用 Parquet 列式文件。为避免将数千万条明细直接读入矩阵环境，用 DuckDB 与 Python 按日聚合，并将求解所需的矩阵按固定列数写入文本文件。Python 还负责预先枚举小图可行覆盖、核验数值、逐月回放、补充的三区搜索和绘图。网页用 JavaScript 切换分区和权重。两款插件使用 C++ 实现，通过 BEX 接口在北太天元内调用。报告使用 \LaTeX{} 排版。
 
 \subsection{计算困难与软件建议}
 \key{批量计算的内存开销。}若把所有分区与日期、区对一次性展开，将重复存储相同流量。程序只保留 2,016 个无序区对的双向流量。对每批至多 256 张图建立跨组指示矩阵，乘以归一化的区对流量矩阵，一次得到该批各图逐日的跨组占比。
@@ -278,5 +321,5 @@ python -m manhattan.paper -{}-check
 \key{跨环境核验。}北太天元按列读写矩阵，外部文本按行组织，读入后需转置并校对区号次序。独立程序用组内流量反算跨组比例，用图遍历复核连通性。两套实现的四轮分区、可行邻居数与可改进邻居数均一致，得分绝对差低于 $10^{-11}$。本次命令行环境未识别 \texttt{version} 查询。建议提供可从脚本读取的版本信息，并在批量读写示例中明确矩阵维度和存储顺序。
 
 \subsection{人工智能工具的使用}
-使用 OpenAI 的 ChatGPT 与 Codex 辅助梳理模型、设计对照实验、编写与调试程序、检查结果、制作图表及起草和修改报告。文中数值来自公开数据的程序计算。小图穷举、跨软件复算和自动检查用于核对结果。权重、团队规模与业务假设的适用性仍须结合实际场景判断。
+使用 OpenAI 的 ChatGPT 与 Codex 辅助梳理模型、设计对照实验、编写与调试程序、检查结果、制作图表及起草和修改报告。本次整合报告、核对提交材料与制作展示视频使用 Codex（GPT-6），旁白由人工智能语音工具合成。较早会话的具体模型版本未记录。文中结果来自公开数据的程序计算和同机计时。小图穷举、跨软件复算和自动检查用于核对结果。权重、团队规模与业务假设的适用性仍须结合实际场景判断。
 \end{document}
