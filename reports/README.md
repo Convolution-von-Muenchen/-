@@ -51,7 +51,7 @@ xelatex -halt-on-error -interaction=nonstopmode -jobname=research study.tex
 
 ## 仅在本地补署名
 
-公开版按工作内容说明小组分工，不列个人信息。进入 `reports/`，将 [members.example.tex](members.example.tex) 复制为 `members.tex`，按实际人数设置 teamcount，在对应的空花括号中写入成员姓名、学号与真实分工。为防止覆盖已有资料，只在首次填写前复制。首页和附录共享这份信息。
+公开版按工作内容说明小组分工，不列个人信息。进入 `reports/`，将 [members.example.tex](members.example.tex) 复制为 `members.tex`，模板已设为五人，依次在 A 至 E 的空花括号中填写姓名、学号与具体分工。人数变化时同步调整 `teamcount`。为防止覆盖已有资料，只在首次填写前复制。首页和附录共享这份信息。
 
 ```sh
 xelatex -halt-on-error -interaction=nonstopmode signed.tex
